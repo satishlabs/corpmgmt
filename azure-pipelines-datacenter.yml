@@ -1,0 +1,228 @@
+#
+# Copyright Motorola Solutions, Inc. and/or Kodiak Networks, Inc.                                 
+# All Rights Reserved                                                                             
+# Motorola Solutions Confidential Restricted                                                      
+#
+trigger:
+  branches:
+    include:
+    - 'main'
+  paths:
+    include:
+    - '*'
+    exclude:
+    - 'K8s'
+    - 'azure-pipelines-K8s.yml'
+    - 'Dockerfile-K8s'
+    - 'scripts/startup_corpsoapmgmt_K8s.sh'
+    - 'src/main/Tools/consul-scripts/consul_CORPSOAPMgmt_K8s.json'
+    - 'src/main/Tools/consul-scripts/corpmgmtcheck_K8s.sh'
+    - 'K8s/deploy.yml'
+
+resources:
+- repo: self
+
+variables:
+ - name: 'group'
+   value: 'Cosign'
+ - name: appName
+   value: 'CORPSOAPMgmt'
+ - name: AgentPool
+   value: 'ubuntu24-vmssagent'
+ - name: imageRepository
+   value: 'rhel810_platform/rhel810_corpsoapmgmt'
+ - name: dockerRegistryServiceConnection
+   value: 'msidev reg'
+ - name: containerRegistry
+   value: 'msidevregistrt.azurecr.io'
+ - name: dockerfilePath
+   value: '$(Build.SourcesDirectory)/Dockerfile-Datacenter'
+ - name: major
+   value: 0
+ - name: BuildStartTime
+   value: $[format('{0:ddMMyyyyHHmm}', pipeline.startTime)]
+ - name: srv_type
+   value: 'CORPSOAPMgmt:68'
+ - name: bid
+   value: $[counter('16_000_00', 1)]
+ - name: MAINBRANCHNAME
+   value: "16_000_00"
+ - name: tag
+   value: "R16_000_00_D$(MAINBRANCHNAME)_$(BuildStartTime)"
+ - name: gittagvar
+   value: "$(tag)"
+ - name: MCStag
+   value: "MCS_P_16_000_00_X64_D$(MAINBRANCHNAME)_$(BuildStartTime)"
+ - name: azureMavenArtifactFeedName
+   value: 'maven_dev'
+ - name: azureMavenArtifactUrl
+   value: 'https://pkgs.dev.azure.com/MSIKODIAK/_packaging/maven_dev/maven/v1'
+ - name: DEPLOYMENT_TYPE
+   value: 'DATACENTER'
+ - name: platformjarversion
+   value: "$(MAINBRANCHNAME)"
+ - name: dgartifactversion
+   value: "dg_$(MAINBRANCHNAME)"
+ - name: dgfeed
+   value: 'DG_PROD'
+
+pool:
+  name: $(AgentPool)
+#  demands:
+#  - agent.name -equals $(AgentName)
+
+stages:
+- stage: CI
+  displayName: CI
+  jobs:
+  - job: BuildAppJar_BuildDockerImage_PublishArtifacts
+    steps:
+    - checkout: self
+      persistCredentials: true
+    - script:
+        sed -i "s,<branchName>,$(platformjarversion),g" $(system.defaultWorkingDirectory)/pom.xml;
+        sed -i "s,<azureMavenArtifactFeedName>,$(azureMavenArtifactFeedName),g" $(system.defaultWorkingDirectory)/pom.xml;
+        sed -i "s,<azureMavenArtifactUrl>,$(azureMavenArtifactUrl),g" $(system.defaultWorkingDirectory)/pom.xml;
+      displayName: replace azure maven repo details
+      failOnStderr: true 
+
+    - script:
+        sed -i "s,<DEPLOYMENT_TYPE>,$(DEPLOYMENT_TYPE),g" $(system.defaultWorkingDirectory)/src/main/Tools/consul-scripts/CORPSOAPMgmt.ctmpl;
+        sed -i "s,<tag>,$(MCStag),g" $(system.defaultWorkingDirectory)/Dockerfile-Datacenter;
+        mv $(system.defaultWorkingDirectory)/src/main/Tools/consul-scripts/consul_CORPSOAPMgmt_datacenter.json $(system.defaultWorkingDirectory)/src/main/Tools/consul-scripts/consul_CORPSOAPMgmt.json;
+        mv $(system.defaultWorkingDirectory)/src/main/Tools/consul-scripts/corpmgmtcheck_datacenter.sh $(system.defaultWorkingDirectory)/src/main/Tools/consul-scripts/corpmgmtcheck.sh;
+        mv $(system.defaultWorkingDirectory)/scripts/startup_corpsoapmgmt_datacenter.sh $(system.defaultWorkingDirectory)/scripts/startup_corpsoapmgmt.sh;
+      displayName: replace tags and rearrange files
+      failOnStderr: true
+
+    - task: MavenAuthenticate@0
+      displayName: 'Maven Authenticate'
+      inputs:
+        artifactsFeeds: maventest1,maven_dev 
+    
+    - script: |
+        cd $(system.defaultWorkingDirectory);
+        source ~/.bashrc
+        source /etc/profile.d/maven.sh
+        export JAVA_HOME="$(javaHome21)"
+        export PATH="$JAVA_HOME/bin:$PATH"
+        MAVEN_OPTS="-Xms512M -Xmx1024M -Xss2M -XX:MaxMetaspaceSize=1024M" mvn clean package
+      displayName: 'maven build'
+#      failOnStderr: true
+
+    - script: |
+        ls $(system.defaultWorkingDirectory)/dist;
+        mkdir -p $(system.defaultWorkingDirectory)/config
+        mkdir -p $(system.defaultWorkingDirectory)/corpmgmt; cp -rp $(system.defaultWorkingDirectory)/target/corpmgmt.jar $(system.defaultWorkingDirectory)/corpmgmt
+      displayName: 'check CORPSOAPMgmt zip and create temp config'
+      failOnStderr: true
+    
+    - task: UniversalPackages@0
+      inputs:
+        command: 'publish'
+        publishDirectory: '$(system.defaultWorkingDirectory)/corpmgmt'
+        feedsToUsePublish: 'internal'
+        vstsFeedPublish: '7a44a337-68ef-4b2d-9000-efbe16a3470d/21890d6f-0bf4-4c08-b48c-a09a9705bb9c'
+        vstsFeedPackagePublish: '$(Build.SourceBranchName)_corpmgmt.jar'
+        versionOption: 'patch'
+      displayName: 'White Source'
+
+    - task: UniversalPackages@0
+      inputs:
+        command: 'download'
+        downloadDirectory: '$(System.DefaultWorkingDirectory)'
+        vstsFeed: '$(dgfeed)'
+        vstsFeedPackage: '$(dgartifactversion)'
+        vstsPackageVersion: '0.0.*'
+        
+    - script: |
+        tar -xvzf $(System.DefaultWorkingDirectory)/DG.tar.z -C $(System.DefaultWorkingDirectory)/config
+      displayName: 'move DG.tar.z to deps'  
+      failOnStderr: true
+
+    - task: UniversalPackages@0
+      inputs:
+        command: 'download'
+        downloadDirectory: '$(System.DefaultWorkingDirectory)'
+        vstsFeed: 'consulclient-common'
+        vstsFeedPackage: 'consulclient_$(MAINBRANCHNAME).tgz'
+        vstsPackageVersion: '0.0.*'
+
+    - script: |
+        cp -R $(system.defaultWorkingDirectory)/consul-client/* $(system.defaultWorkingDirectory)/config/;
+      displayName: 'unzip and copy consul files to config'
+      failOnStderr: true
+
+    - script: |
+        cd $(system.defaultWorkingDirectory)/dist;unzip CORPSOAPMgmt.zip; ls $(system.defaultWorkingDirectory)/dist;
+        cp -R $(system.defaultWorkingDirectory)/dist/bin/* $(system.defaultWorkingDirectory)/config/bin/;
+        cp -R $(system.defaultWorkingDirectory)/dist/dat/* $(system.defaultWorkingDirectory)/config/dat/;
+        cp $(system.defaultWorkingDirectory)/dist/dat/log4j2.xml $(system.defaultWorkingDirectory)/config/dat;
+        cp -R $(system.defaultWorkingDirectory)/dist/lib/* $(system.defaultWorkingDirectory)/config/lib/;
+        cp -R $(system.defaultWorkingDirectory)/dist/Tools/consul-scripts/* $(system.defaultWorkingDirectory)/config/Tools/consul-scripts/;
+        cp -R $(system.defaultWorkingDirectory)/dist/Tools/CORPSOAPMgmt.service $(system.defaultWorkingDirectory)/config/Tools/;
+        cp -R $(system.defaultWorkingDirectory)/Datacenter/kodiakDG.conf $(system.defaultWorkingDirectory)/config/Tools;
+        cp -R $(system.defaultWorkingDirectory)/dist/PlatformAPI $(system.defaultWorkingDirectory)/config/;
+      displayName: 'unzip and copy deps to config'
+      failOnStderr: true
+
+    - bash: |
+        echo "##vso[task.setvariable variable=imagetag]$(tag)"
+
+    - script: |
+        az login --service-principal --username $(AZURE_CLIENT_ID) --password $(AZURE_CLIENT_SECRET) --tenant $(TENANT_ID)
+        az keyvault secret download  --vault-name AZURECIARTTEAM --name skopeo-private-key --file $(Build.SourcesDirectory)/CiartTeam.private
+        if ! podman login $(containerRegistry) -u $(ACR_USERNAME) -p $(ACR_PASSWORD); then
+            echo "Error: Podman login failed."
+            exit 1
+        fi
+        podman build -t $(containerRegistry)/$(imageRepository):$(imagetag) -f $(dockerfilePath) .
+        if ! echo $(PASSPHRASE) | podman push --sign-by-sigstore-private-key $(Build.SourcesDirectory)/CiartTeam.private $(containerRegistry)/$(imageRepository):$(imagetag); then
+            echo  "Error: Sign-by-sigstore-private-key and Podman push failed."
+            exit 1
+        fi
+        echo "Sign-by-sigstore-private-key and push successful!"
+        rm -f $(Build.SourcesDirectory)/CiartTeam.private
+      displayName: Building signing an docker image and pushing it to an ACR with Podman
+
+    - script: |
+        echo "Datacenter image created successfully.";
+        echo "IMAGE_NAME : $(containerRegistry)/$(imageRepository):$(tag)"
+      displayName: 'Display Image details'
+      failOnStderr: true
+
+    - bash: echo "##vso[task.setvariable variable=reponame]$(echo $(Build.Repository.Name)|tr '[:upper:]' '[:lower:]')"
+      displayName: Convert repo name to lower case
+
+    - script:
+        mkdir -p $(Build.ArtifactStagingDirectory)/image;
+        echo "$(srv_type)-$(imageRepository):$(tag)" > $(Build.ArtifactStagingDirectory)/image/$(reponame)_$(Build.SourceBranchName)_krepo.dat
+      displayName: writing image name into individual image dat file
+      failOnStderr: true
+  
+    - task: UniversalPackages@0
+      inputs:
+        command: 'publish'
+        publishDirectory: '$(Build.ArtifactStagingDirectory)/image'
+        feedsToUsePublish: 'internal'
+        vstsFeedPublish: 'DC_IMG'
+        vstsFeedPackagePublish: '$(reponame)_$(Build.SourceBranchName)_krepo.dat'
+        versionOption: 'patch'
+      displayName: Publish updated individual image dat file artifact
+
+    - script:
+        echo $tag
+        echo $gittagvar
+        echo $(containerRegistry)
+        echo $(imageRepository)
+        sudo podman rmi $(containerRegistry)/$(imageRepository):$(tag)
+      displayName: 'Delete the local Docker image'
+      
+    - bash:
+        echo "##vso[task.setvariable variable=gittag]$(gittagvar)"
+    #- script: |
+    #    if [ ! -z $(gittagvar) ];then
+    #      git tag $(gittag)
+    #     git push origin $(gittag)
+    #    fi
+      workingDirectory: $(Build.SourcesDirectory)

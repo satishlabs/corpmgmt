@@ -1,0 +1,96 @@
+<!--
+Copyright Motorola Solutions, Inc. and/or Kodiak Networks, Inc.
+All Rights Reserved
+Motorola Solutions Confidential Restricted
+-->
+
+<assembly
+	xmlns="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.2"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.2 http://maven.apache.org/xsd/assembly-1.1.2.xsd">
+	<id>MS</id>
+	<formats>
+		<format>zip</format>
+	</formats>
+	<includeBaseDirectory>false</includeBaseDirectory>
+	<fileSets>
+		<fileSet>
+			<directory>${project.build.directory}</directory>
+			<outputDirectory>./lib</outputDirectory>
+			<includes>
+				<include>${project.artifactId}.jar</include>
+			</includes>
+		</fileSet>
+		<fileSet>
+			<directory>scripts</directory>
+			<outputDirectory>./bin</outputDirectory>
+			<includes>
+				<include>startup_corpsoapmgmt.sh</include>
+			</includes>
+		</fileSet>
+		<fileSet>
+			<directory>scripts</directory>
+			<outputDirectory>./dat</outputDirectory>
+			<includes>
+				<include>webapps_resources.properties</include>
+				<include>log4j2.xml</include>
+			</includes>
+		</fileSet>
+		<fileSet>
+			<directory>src/main/Tools/consul-scripts</directory>
+			<outputDirectory>./Tools/consul-scripts</outputDirectory>
+			<includes>
+				<include>*.*</include>
+			</includes>
+		</fileSet>
+		<fileSet>
+			<directory>src/main/Tools/</directory>
+			<outputDirectory>./Tools</outputDirectory>
+			<includes>
+				<include>CORPSOAPMgmt.service</include>
+			</includes>
+		</fileSet>
+		<fileSet>
+			<directory>src/main/Tools</directory>
+			<outputDirectory>./Tools</outputDirectory>
+			<includes>
+				<include>**/*</include>
+			</includes>
+		</fileSet>
+		<fileSet>
+			<directory>scripts/PlatformAPI</directory>
+			<outputDirectory>./PlatformAPI</outputDirectory>
+			<includes>
+				<include>**</include>
+			</includes>
+		</fileSet>
+		<fileSet>
+			<directory>scripts</directory>
+			<outputDirectory>./dat/ggcerts</outputDirectory>
+			<includes>
+				<include>ggjksgenration.sh</include>
+			</includes>
+		</fileSet>
+		<fileSet>
+			<directory>scripts</directory>
+			<outputDirectory>./dat/mcscert</outputDirectory>
+			<includes>
+				<include>importMCSTLSCert.sh</include>
+			</includes>
+		</fileSet>
+		<fileSet>
+			<directory>scripts</directory>
+			<outputDirectory>./dat/script</outputDirectory>
+			<includes>
+				<include>keystorecertupdate.sh</include>
+			</includes>
+		</fileSet>
+		<fileSet>
+			<directory>scripts</directory>
+			<outputDirectory>./dat/keystore</outputDirectory>
+			<includes>
+				<include>.keystore</include>
+			</includes>
+		</fileSet>
+	</fileSets>
+</assembly>

@@ -1,0 +1,6 @@
+{
+"FirewallPortDtls" : [{
+"SERVICETYPE": "CORPSOAP",
+"TCPPORTS": "8080"
+}]
+}

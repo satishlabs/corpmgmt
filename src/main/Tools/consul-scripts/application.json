@@ -1,0 +1,12 @@
+template {
+    source = "/DG/activeRelease/Tools/consul-scripts/CORPSOAPMgmt.ctmpl"
+    destination = "/mnt/dump/CORPSOAPMgmt.properties"
+}
+template {
+    source = "/DG/activeRelease/Tools/consul-scripts/peg-config.ctmpl"
+    destination = "/mnt/dump/peg-config.properties"
+}
+template {
+    source = "/DG/activeRelease/Tools/consul-scripts/spring_monitor_service.ctmpl"
+    destination = "/mnt/dump/spring_monitor_service.xml"
+}

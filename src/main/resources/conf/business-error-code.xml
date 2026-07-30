@@ -1,0 +1,14 @@
+<!--
+Copyright Motorola Solutions, Inc. and/or Kodiak Networks, Inc.
+All Rights Reserved
+Motorola Solutions Confidential Restricted
+-->
+
+<sub-errorcode-config>
+    <sub-errorcode id="INVALIDMATERLIST">
+        <attribute>MasterListEtag</attribute>
+        <msg>Master list is not updated</msg>
+        <fcode>24545</fcode>
+    </sub-errorcode>
+</sub-errorcode-config>
+

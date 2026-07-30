@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Copyright Motorola Solutions, Inc. and/or Kodiak Networks, Inc.
+All Rights Reserved
+Motorola Solutions Confidential Restricted
+-->
+
+<validations xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:noNamespaceSchemaLocation="..\schema\xcap-validation.xsd">
+    <constraint external-key="corpId, sublistId, protocolVersion, groupId, assignedGroupIdList, unAssignedGroupIdList,contactListId,grpProfileId" range="1-2147483647" enabled="true"/>
+    <constraint external-key="subscriberMdn,groupMdn,mdn,billingNumber,pmdn,aliasMdn,toMdn,fromMdn" reg-ex="[1-9][[0-9]+]{6,14}" enabled="true"/>
+    <constraint external-key="isDataProvided" reg-ex="true" enabled="true"/>
+    <constraint external-key="applicationId, protocolVersion" reg-ex="[^ ]{1,15}" enabled="true"/>
+    <constraint external-key="transactionId" reg-ex="[^ ]{1,255}" enabled="true"/>
+    <constraint external-key="clientType" reg-ex="[[0-9a-zA-Z]*]{1,15}" enabled="true"/>
+    <constraint external-key="groupName, contactName, sublistName,newSublistName, newContactName, displayName, newGroupName, extCorpId, name,billingName,idKey" reg-ex="(^[\S].{0,29}$)" enabled="true"/>
+    <!--<constraint external-key="contactType" reg-ex="1|2|3" enabled="true"/>-->
+    <constraint external-key="filterType" reg-ex="[0-4]{1}" enabled="true"/>
+    <constraint external-key="fetchSize" reg-ex="[0-9]{0,4}" enabled="true"/>
+    <constraint external-key="nextToken" range="0-2147483647" enabled="true"/>
+    <constraint external-key="sortType,destAttributeType" reg-ex="0|1|2" enabled="true"/>
+    <constraint external-key="subsType" reg-ex="1|2" enabled="true"/>
+    <constraint external-key="versionId" range="1-999999999999999999" enabled="true"/>
+    <constraint external-key="sublistIds" reg-ex="1" enabled="true"/>
+    <constraint external-key="serviceAuthStatus" reg-ex="2|3" enabled="true"/>
+    <!-- Validation rule for custom parameters for 7.2 Release-->
+    <constraint external-key="idType" reg-ex="1|2|3" enabled="true"/>
+    <constraint external-key="groupType,grpServiceType" reg-ex="1|2|3" enabled="true"/>
+    <constraint external-key="extInContextId-idType(1),extIdList-idType(1)" reg-ex="[0-9]{8}|[0-9]{9}|[0-9]{12}|[0-9]{13}" enabled="true"/>
+    <constraint external-key="extInContextId-idType(2),extIdList-idType(2)" reg-ex="(^[\S].{0,29}$)" enabled="true"/>
+
+    <constraint external-key="masterListVersionId" range="1-999999999999999999" enabled="true"/>
+    <constraint external-key="distribution, contactPairing, enablePttRadio" reg-ex="true|false" enabled="true"/>
+    <constraint external-key="supervisor, isBroadcaster, overrideDND, isLocWatcher, ambientListening, discreteListening, userCheck, userEnable, remoteEmergPermission, emergOverrideDND, emergInitPermission, emergCancelPermission, emergLMRBehavior, locPublish, mcVideoTx, mcVideoRx, mcVideoGroupRx, mcVideoConfirmedPull, mcVideoUnConfirmedPull,isOsmAuthorized,osm,emergency, mcDevice, wdsPatching, wdsRecording" reg-ex="0|1" enabled="true"/>
+    <constraint external-key="userId,eMailAddress,to,from,cc,bcc" reg-ex="([\.a-zA-Z0-9_\-+])+@([a-zA-Z0-9_\-+])+(([a-zA-Z0-9_\-+])*\.([a-zA-Z0-9_\-+])+)+" enabled="true"/>
+    <constraint external-key="inContextId,idList,inContextIdList,ownerFanIds" reg-ex="^([0-9]{1,10}|[\S][\S\s]{0,254})$"  enabled="true"/>
+    <constraint external-key="mode, tgScanningClientFeaturebit,upmSharingEnabled" reg-ex="0|1" enabled="true"/>
+    <!--<constraint external-key="inContextId,idList,inContextIdList" range="1-2147483647" enabled="true"/>-->
+    <constraint external-key="priority" range="0-2147483647" enabled="true"/>
+    <constraint external-key="callPermission" reg-ex="^([0-1]+(,[0-1]+){2})?$" enabled="true"/>
+    <constraint external-key="videoPermission" reg-ex="0|1" enabled="true"/>
+    <constraint external-key="videoCallPermission" reg-ex="^([0-1]+(,[0-1]+){2})?$" enabled="true"/>
+    <constraint external-key="channel" range="1-99" enabled="true"/>
+    <constraint external-key="avatar" range="0-9999" enabled="true"/>
+    <constraint external-key="ptx, ptmd, ptloc, tgsclnt, brdcrmb, geofnc" reg-ex="0|1" enabled="true"/>
+    <constraint external-key="subscriptionType, emergCallType, emergDestType,destAttributeCategory" reg-ex="1|2" enabled="true"/>
+    <constraint external-key="dispatchType" reg-ex="1" enabled="true"/>
+    <constraint external-key="appId" reg-ex="2|10" enabled="true"/>
+    <constraint external-key="priDestination, secDestination, emergDest,destAttributeUri" reg-ex="[0-9]{1,50}" enabled="true"/>
+    <constraint external-key="hangTimeOut" range="1-180" enabled="true"/>
+    <constraint external-key="emergHangTimeAddOn" range="1-999" enabled="true"/>
+    <constraint external-key="emergAutoFloorTimer" range="5-30" enabled="true"/>
+    <constraint external-key="emergOriginBitSet, emergTermBitSet" reg-ex="[0-7]{0,1}" enabled="true"/>
+    <constraint external-key="zoneId" range="1-12" enabled="true"/>
+    <constraint external-key="channelId" range="1-99" enabled="true"/>
+    <constraint external-key="zoneName" reg-ex="(^[\S].{0,50}$)" enabled="true"/>
+    <constraint external-key="tmpPwdMode" reg-ex="0|1|2|3" enabled="true"/>
+    <constraint external-key="tmpPwd" reg-ex="^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^+=&amp;])(?=\S+$)[0-9a-zA-Z@#$%^+=&amp;]{6,}$" enabled="true"/>
+    <constraint external-key="osmmsgType" reg-ex="1|2" enabled="true"/>
+    <constraint external-key="osmmsgId" range="0-65536" enabled="true"/>
+    <constraint external-key="osmmsgShortText" reg-ex="^[\w\W].{0,49}$" enabled="true"/>
+    <constraint external-key="osmmsgOrderId" reg-ex="^[0-9]*$" enabled="true"/>
+    <constraint external-key="osmmsg" reg-ex="^[\w\W].{0,639}$" enabled="true"/>
+    <constraint external-key="osmDefault,audioCutIn" reg-ex="0|1" enabled="true"/>
+    <constraint external-key="osmListName" reg-ex="^[\S].{0,99}$" enabled="true"/>
+    <constraint external-key="osmListId" reg-ex="^[0-9]*$" enabled="true"/>
+    <constraint external-key="mcId, mcPttId, mcVideoId, mcDataId" reg-ex="[^ ]{1,100}" enabled="true"/>
+    <constraint external-key="listType" reg-ex="1" enabled="true"/>
+    <constraint external-key="userProfileId" reg-ex="^[\w\W].{0,66}$" enabled="true"/>
+    <constraint external-key="fetchSize" range="1-50" enabled="true"/>
+    <constraint external-key="fetchSize100" range="1-100" enabled="true"/>
+    <constraint external-key="fetchSize1000" range="1-1000" enabled="true"/>
+    <constraint external-key="startIndex" reg-ex="^[0-9]*$" enabled="true"/>
+    <constraint external-key="userProfileName" reg-ex="(^[\S].{2,99}$)" enabled="true"/>
+    <constraint external-key="profileName" reg-ex="(^[\S].{2,99}$)" enabled="true"/>
+    <constraint external-key="isDefaultProfile" reg-ex="0|1" enabled="true"/>
+    <constraint external-key="mcxGrpInd,mcxGroup,grpShared"  reg-ex="0|1"  enabled="true"/>
+    <constraint external-key="searchGrpProfileName" reg-ex="(^[\S].{2,255}$)" enabled="true"/>
+    <constraint external-key="grpProfileName,newGrpProfileName" reg-ex="(^[\S].{0,255}$)" enabled="true"/>
+    <constraint external-key="txnId" reg-ex="(^[\S].{1,255}$)" enabled="true"/>
+    <constraint external-key="mcxSupervisor" reg-ex="0|1|2" enabled="true"/>
+    <constraint external-key="recordingStatus" reg-ex="1|2|3" enabled="true"/>
+    <constraint external-key="isPreConfigGroup" reg-ex="0|1" enabled="true"/>
+    <constraint external-key="ugwConfig" reg-ex="\S" enabled="true"/>
+    <constraint external-key="listDistribution" reg-ex="1" enabled="true"/>
+    <constraint external-key="commmonContact" reg-ex="0|1" enabled="true"/>
+    <constraint external-key="ugwInterop" range="0-7" enabled="true"/>
+    <constraint external-key="sendAccountMail" reg-ex="1|2" enabled="true"/>
+    <constraint external-key="recordingFS" reg-ex="[0-7]{1}" enabled="true"/>
+    <constraint external-key="pttRecording" reg-ex="0|1" enabled="true"/>
+    <constraint external-key="dataRecording" reg-ex="0|1" enabled="true"/>
+    <constraint external-key="videoRecording" reg-ex="0|1" enabled="true"/>
+    <constraint external-key="selfDnDPrivilege" reg-ex="0|1" enabled="true"/>
+    <constraint external-key="fetchSize200" range="1-200" enabled="true"/>
+    <constraint external-key="nextToken" reg-ex="^[0-9]*$" enabled="true"/>
+    <constraint external-key="subscriberName" reg-ex="(^[\S].{1,30}$)" enabled="true"/>
+    <constraint external-key="cloningBitset" reg-ex="^(12[0-7]|1[01][0-9]|0?[1-9][0-9]?)$" enabled="true"/>
+    <constraint external-key="catAccessPermSet" reg-ex="0|1" enabled="true"/>
+    <constraint external-key="largeAgencyDispatch" reg-ex="0|1" enabled="true"/>
+    <constraint external-key="authorizedLargeTG" reg-ex="0|1" enabled="true"/>
+    <constraint external-key="emergConfigTimer" reg-ex="^(\d+|\d+\.\d+|\.\d+)$" enabled="true"/>
+    <constraint external-key="status" reg-ex="^[0-9]+$" enabled="true"/>
+    <constraint external-key="idKey" reg-ex="^(?!null$)(?!\s*$).{1,200}$" enabled="true"/>
+    <constraint external-key="extId" reg-ex="^(?!null$)(?!\s*$).{1,200}$" enabled="true"/>
+    <constraint external-key="idName" reg-ex="^$|^[\S\s]{1,200}$" enabled="true"/>
+    <constraint external-key="alias" reg-ex="^$|^[\S\s]{1,200}$" enabled="true"/>
+    <constraint external-key="hierarchyId" reg-ex="(^[\S].{2,255}$)" enabled="true"/>
+    <constraint external-key="geoCode" reg-ex="(^[\S].{1,30}$)" enabled="true"/>
+</validations>

@@ -1,0 +1,21 @@
+{
+  "ServiceLogFileDtls": [
+    {
+      "SERVICETYPE": "CORPSOAPMgmt",
+      "LogFileDtls": [
+        {
+          "LOGFILENAME": "/DGlogs/corpmgmthealth.log",
+          "ROTATETYPE": "SIZE",
+          "LOGSIZE": 20,
+          "NUMBEROFLOGFILES": 20
+        },
+        {
+          "LOGFILENAME": "/DGlogs/CORPSOAPMgmtConsole.log",
+          "ROTATETYPE": "SIZE",
+          "LOGSIZE": 10,
+          "NUMBEROFLOGFILES": 20
+        }
+      ]
+    }
+  ]
+}

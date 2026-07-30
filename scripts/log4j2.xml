@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+Copyright Motorola Solutions, Inc. and/or Kodiak Networks, Inc.
+All Rights Reserved
+Motorola Solutions Confidential Restricted
+-->
+
+<Configuration monitorInterval="300" status="warn">
+    <Appenders>
+	<Console name="LOG-DATA" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %msg%n"/>
+        </Console>
+        <RollingFile fileName="/DGlogs/CORPSOAPMgmt.log" filePattern="/DGlogs/CORPSOAPMgmt.log.%i" immediateFlush="true" name="LOG-DATA">
+            <DefaultRolloverStrategy max="10"/>
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %msg%n"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="20MB"/>
+            </Policies>
+        </RollingFile>
+        <RollingFile fileName="/DGdata/audit/CORPSOAPMgmt/CORPSOAPMgmtAuditLog.txt" filePattern="/DGdata/audit/CORPSOAPMgmt/CORPSOAPMgmtAuditLog.txt.%i" immediateFlush="true" name="4041">
+            <DefaultRolloverStrategy max="10"/>
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS}|%msg%n"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="20 MB"/>
+            </Policies>
+        </RollingFile>
+        <RollingFile fileName="/DGlogs/PerfPeg.kpi" filePattern="/DGlogs/PerfPeg.kpi.%i" immediateFlush="true" name="KPI">
+            <DefaultRolloverStrategy max="20"/>
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %msg%n"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="20 MB"/>
+            </Policies>
+        </RollingFile>
+    </Appenders>
+    <Loggers>
+        <Logger additivity="false" includeLocation="false" level="debug" name="com.kodiak">
+            <AppenderRef ref="LOG-DATA"/>
+        </Logger>
+        <Logger additivity="false" includeLocation="false" level="debug" name="4016">
+            <AppenderRef ref="4016"/>
+        </Logger>
+        <Logger additivity="false" includeLocation="false" level="debug" name="com.kodiak.microservices.platform.statsfw.KnPegPush">
+            <AppenderRef ref="KPI"/>
+        </Logger>
+        <Root additivity="false" includeLocation="false" level="info">
+            <AppenderRef ref="LOG-DATA"/>
+        </Root>
+    </Loggers>
+</Configuration>

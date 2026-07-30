@@ -1,0 +1,14 @@
+{
+  "service": {
+    "name": "prod-CORPSOAPMgmt-V1",
+    "tags": ["##HOSTNAME##"],
+    "address": "##SERVICEIP##",
+    "checks": [
+      {
+        "args": ["sh", "/DG/activeRelease/Tools/consul-scripts/corpmgmtcheck.sh"],
+        "interval": "5s"
+      }
+    ]
+  }
+}
+

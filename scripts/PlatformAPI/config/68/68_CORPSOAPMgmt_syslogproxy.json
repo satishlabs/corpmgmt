@@ -1,0 +1,23 @@
+{
+  "PORTLIST": [
+    {
+      "SyslogProxyPort": "1518",
+      "SyslogServerPort" : "1262",
+      "ProxyProtocal": "UDP",
+      "LogType" : "AppLog"
+    },
+    {
+
+      "SyslogProxyPort": "1519",
+      "SyslogServerPort" : "1263",
+      "ProxyProtocal": "UDP",
+      "LogType" : "AuditLog"
+    },
+    {
+      "SyslogProxyPort": "1521",
+      "SyslogServerPort" : "1230",
+      "ProxyProtocal": "UDP",
+      "LogType" :  "KPILog"
+    }
+  ]
+}

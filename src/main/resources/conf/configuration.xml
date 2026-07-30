@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Copyright Motorola Solutions, Inc. and/or Kodiak Networks, Inc.
+All Rights Reserved
+Motorola Solutions Confidential Restricted
+-->
+
+<service-configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="temp.xsd">
+    <configuration name="logPropsFile" value="/opt/tomcat/kodiakWebapps/activeRelease/wpslog.properties"/>
+    <configuration name="logWatchDelay" value="600000"/>
+    <configuration name="activeRelDir" value="/opt/tomcat/kodiakWebapps/activeRelease"/>
+    <configuration name="DBFilePath" value="/opt/tomcat/kodiakWebapps/activeRelease/emsdb.props"/>
+    <configuration name="ValidatorConfigFile" value="conf/validation.xml"/>
+    <configuration name="ErrorConfigFile" value="conf/service-error-code.xml"/>
+    <configuration name="SubErrorCodeConfigFile" value="conf/sub-error-code.xml"/>
+    <configuration name="BusinessErrorCodeConfigFile" value="conf/business-error-code.xml"/>
+    <configuration name="CustomErrorCodeMapFile" value="conf/custom-error-map.properties"/>
+    <configuration name="CustomErrorConfigFile" value="conf/custom-service-error-code.xml"/>
+</service-configuration>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Copyright Motorola Solutions, Inc. and/or Kodiak Networks, Inc.
+All Rights Reserved
+Motorola Solutions Confidential Restricted
+-->
+
+<error-mapping-configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                             xsi:noNamespaceSchemaLocation="..\schema\
+                             -error-config.xsd">
+     <error-config error-code="KNEC-WPT-WS-NO_SUBSCRIBERS_EXIST">
+        <service-error-code>24699</service-error-code>
+        <message>No subscribers found for the admin</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INCONTEXT_ID_NOT_IN_CORP">
+        <service-error-code>24696</service-error-code>
+        <message>inContextId is not belong to the corporate</message>
+    </error-config>
+     <error-config error-code="KNEC-WPT-WS-MASTER_LIST_ETAG_MISMATCH">
+        <service-error-code>24697</service-error-code>
+        <message>Master List is not updated</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INVALID_REQUEST_DATA">
+        <service-error-code>24502</service-error-code>
+        <message>Invalid Request Data</message>
+    </error-config>
+        <error-config error-code="KNEC-WPT-WS-NO_CORP_HIERARCY_EXIST">
+        <service-error-code>24714</service-error-code>
+        <message>Corp Hierarchy not exist</message>
+    </error-config>
+        <error-config error-code="KNEC-WPT-WS-INVALID_IDLIST_PASSED_IDTYPE_2">
+        <service-error-code>24716</service-error-code>
+        <message>IdList passed violates Corporate Hierarchy Rule.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INVALID_IDLIST_PASSED_IDTYPE_1">
+        <service-error-code>24723</service-error-code>
+        <message>IdList passed violates Corporate Hierarchy Rule.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-PARAM_VALIDATION_FAILED">
+        <service-error-code>24501</service-error-code>
+        <message>Input parameter validation failed</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MCX_GROUP_NOT_OWNED_CONTEXT">
+        <service-error-code>24888</service-error-code>
+        <message>MCX group does not belong to inContextId</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-USERPROFILE_NOT_OWNED_CONTEXT">
+        <service-error-code>24889</service-error-code>
+        <message>User Profile not belong to inContextId</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INVALID_OWNER_CONTEXT">
+        <service-error-code>24890</service-error-code>
+        <message>Owner inContextId is not belong to the corporate</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-NON_FIRSTNET_FAN">
+        <service-error-code>24891</service-error-code>
+        <message>InContextId not allowed</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SUBS_NOT_OWNED_USERPROFILE">
+        <service-error-code>24892</service-error-code>
+        <message>Subscriber FAN does not belongs to user profile owner fan list</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-ASSIGNED_MDN_EXISTS_FOR_REMOVED_FAN">
+        <service-error-code>24893</service-error-code>
+        <message>Cannot remove owner,Mdn still assigned</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-USERPROFILE_NOT_BELONGING_TO_CONTEXT">
+        <service-error-code>24894</service-error-code>
+        <message>UserProfile doesn't belong to FAN</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-LAST_USERPROFILE_OWNER">
+        <service-error-code>24895</service-error-code>
+        <message>Last user profile owner cannot be removed</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MDN_NOT_EXISTS_IN_CONTEXT">
+        <service-error-code>24896</service-error-code>
+        <message>MDN doesn't belong to FAN</message>
+    </error-config>
+</error-mapping-configuration>

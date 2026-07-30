@@ -1,0 +1,493 @@
+# Auto cherry-pick pipeline (production branch to main branch)
+variables:
+  # Global variables for dynamic content in notifications
+  - group: AutoCherryPickconfig # Link your new or updated variable group
+  - name: CurrentBranch
+    value: $(Build.SourceBranchName)   # Name of the branch that triggered the pipeline
+  - name: RepoName
+    value: $(Build.Repository.Name)     # Name of the repository
+  - name: CherryPickTargetBranch
+    value: 'main'                         # Defined globally in the YAML 
+
+pool:
+  name: $(cherrypickagent) # Call from variable group
+
+trigger:
+  batch: true # <--- batching is enabled
+  branches:
+    include:
+      - 'refs/heads/15_000_00'  # Include all branches that contain this YAML file
+    exclude:
+      - 'refs/heads/main' # Explicitly exclude the target branch to prevent infinite loops
+  paths:
+    include:
+    - '*'
+    exclude:
+    - 'K8s'
+    - 'azure-pipelines-K8s.yml'
+    - 'Dockerfile-K8s'
+    - 'scripts/startup_ABDG_K8s.sh'
+    - 'scripts/ggjksgenration_K8s.sh'
+    - 'scripts/importMCSTLSCert_K8s.sh'
+    - 'scripts/cbskeystoregen_K8s.sh'
+    - 'src/main/Tools/consul-scripts/consul_ABDG_K8s.json'
+    - 'src/main/Tools/consul-scripts/abdgcheck_K8s.sh'
+    - 'K8s/deploy.yml'
+    - 'autocherrypick.yml'
+    - 'azure-pipelines-datacenter.yml'
+
+jobs:
+- job: CherryPickJob
+  displayName: 'Automated Cherry-Pick Process'
+  steps:
+  - checkout: self
+    displayName: 'Checkout Repository'
+    persistCredentials: true # Allows the pipeline to push back to the repo
+    clean: true # Ensures a clean working directory
+    fetchDepth: 0    # Get full history, crucial for robust cherry-picking
+
+  - script: |
+      #!/bin/bash
+      
+      # TEMPORARY: Enable verbose Git output for debugging push failures
+      # export GIT_TRACE=1
+      # export GIT_CURL_VERBOSE=1
+      # export GIT_SSH_COMMAND="ssh -vvv" # Uncomment this line if your agent uses SSH for Git operations
+      # END TEMPORARY DEBUGGING
+
+      # Don't exit immediately on error - we want to collect all failures
+      set +e
+      
+      # Helper functions for logging in Azure DevOps UI
+      function log_section() { echo "##[section]$1"; }
+      function log_debug() { echo "##[debug]$1"; }
+      function log_warning() { echo "##vso[task.logissue type=warning]$1"; }
+      function log_error() { echo "##vso[task.logissue type=error]$1"; }
+
+      # Configures Git user details for commits made by the pipeline
+      function configure_git() {
+        log_debug "version: <$(Build.SourceVersion)>, branch: <$(Build.SourceBranchName)>"
+        author=$(git log --format="%an" $(Build.SourceVersion)^! 2>/dev/null) || author="Azure Pipeline"
+        email=$(git log --format="%ae" $(Build.SourceVersion)^! 2>/dev/null) || email="noreply@example.com"
+        log_debug "Author: <$author>, email: <$email>"
+        
+        log_section "Configuring username and email"
+        git config user.email "$email"
+        git config user.name "$author"
+        
+        # Disable advice messages to keep logs clean
+        git config advice.diverging false
+        git config advice.detachedHead false
+        git config advice.skippedCherryPicks false
+        git config advice.statusHints false
+      }
+
+      # Main function to process a single target branch for cherry-picking
+      function process_branch() {
+        local target_branch=$1
+        local error_msg=""
+        
+        log_section "Processing branch: $target_branch"
+        
+        # First ensure we have the latest from remote, but suppress output
+        if ! git fetch origin > /dev/null 2>&1; then
+          error_msg="Failed to fetch from remote"
+          echo "FAILED: $error_msg"
+          return 1
+        fi
+        
+        # Check if remote target branch exists
+        if ! git rev-parse --verify "origin/$target_branch" &>/dev/null; then # Added quotes for safety
+          error_msg="Remote branch origin/$target_branch does not exist"
+          log_error "$error_msg"
+          echo "FAILED: $error_msg"
+          return 1
+        fi
+        
+        # Checkout the branch (or create if local copy doesn't exist)
+        if ! git checkout -f "$target_branch" > /dev/null 2>&1; then # Added quotes for safety
+          log_debug "Creating branch $target_branch from origin/$target_branch"
+          if ! git checkout -b "$target_branch" "origin/$target_branch" > /dev/null 2>&1; then # Added quotes
+            error_msg="Failed to checkout or create branch $target_branch"
+            log_error "$error_msg"
+            return 1
+          fi
+        fi
+        
+        # Check if the commit is already present in the target branch
+        if git branch --contains "$(Build.SourceVersion)" 2>/dev/null | grep -q "$target_branch"; then # Added quotes for safety
+          log_debug "Commit already exists in $target_branch, skipping"
+          echo "ALREADY_EXISTS"
+          return 0
+        fi
+        
+        # Extra verification using merge-base (more robust check for ancestry)
+        if git merge-base --is-ancestor "$(Build.SourceVersion)" HEAD 2>/dev/null; then # Added quotes for safety
+          log_debug "Commit already exists in $target_branch according to merge-base, skipping"
+          echo "ALREADY_EXISTS"
+          return 0
+        fi
+        
+        # Attempt the cherry-pick
+        log_debug "Cherry-picking commit to $target_branch"
+        cherry_output=$(git cherry-pick -x "$(Build.SourceVersion)" 2>&1) || true # -x adds 'cherry picked from' line
+
+        # Handle cherry-pick outcomes
+        if echo "$cherry_output" | grep -q "empty"; then
+          log_debug "Empty cherry-pick detected (no changes to apply), skipping."
+          git cherry-pick --skip > /dev/null 2>&1 || git cherry-pick --abort > /dev/null 2>&1
+          echo "EMPTY"
+          return 0
+        elif git status | grep -q "cherry-pick"; then # Check if cherry-pick is in a conflicted state
+          error_msg="Cherry-pick has conflicts that need manual resolution."
+          log_error "$error_msg"
+          git status # Show conflicting files in logs
+          git cherry-pick --abort > /dev/null 2>&1 # Abort the failed cherry-pick
+          echo "FAILED: $error_msg"
+          return 1
+        else
+          # If cherry-pick succeeded, try to push
+          log_debug "Changes applied, preparing to push."
+          
+          # Retry push up to 3 times to handle transient issues
+          for i in 1 2 3; do
+            if git push origin "$target_branch" > /dev/null 2>&1; then # Added quotes for safety
+              log_debug "Push successful."
+              echo "SUCCESS"
+              return 0
+            else
+              log_debug "Push failed, attempt $i of 3."
+              sleep 15 # Wait before retrying
+              git pull origin "$target_branch" # Attempt to pull latest before retrying push
+            fi
+          done
+          
+          error_msg="Failed to push changes to $target_branch after 3 attempts."
+          log_error "$error_msg"
+          echo "FAILED: $error_msg"
+          return 1
+        fi
+      }
+
+      log_section "Beginning cherry-pick process"
+      
+      SOURCE_BRANCH_NAME=$(echo "$(Build.SourceBranch)" | sed 's/refs\/heads\///')
+      log_debug "Source branch for cherry-pick: $SOURCE_BRANCH_NAME"
+
+      # Define the fixed target branch for all cherry-picks from this pipeline
+      TARGET_BRANCH_TO_CHERRY_PICK="$(CherryPickTargetBranch)"  
+
+      # --- NEW LOGIC TO CHECK FOR [skip cp] ---
+      COMMIT_MESSAGE="$(Build.SourceVersionMessage)"
+      if [[ "$COMMIT_MESSAGE" == *"[skip cp]"* ]]; then
+        log_warning "Commit message contains '[skip cp]'. Automated cherry-pick for this commit will be skipped."
+        echo "##vso[task.setvariable variable=CherryPickStatus;isOutput=true]SKIPPED_MANUALLY" # Indicate manual skip
+        exit 0 # Exit the script successfully, but with a specific status
+      fi
+      # --- END NEW LOGIC ---
+
+      # Pre-check: If the source branch is the same as the target, skip
+      if [ "$SOURCE_BRANCH_NAME" == "$TARGET_BRANCH_TO_CHERRY_PICK" ]; then
+        log_warning "Source branch '$SOURCE_BRANCH_NAME' is the same as the target branch '$TARGET_BRANCH_TO_CHERRY_PICK'. Skipping cherry-pick."
+        echo "##vso[task.setvariable variable=CherryPickStatus;isOutput=true]SKIPPED_SELF" # Changed to SKIPPED_SELF for clarity
+        exit 0 # Exit successfully
+      fi
+      
+      TARGET_BRANCHES_STRING="$TARGET_BRANCH_TO_CHERRY_PICK" # This could be expanded to multiple branches if needed
+      
+      IFS=' ' read -r -a BRANCHES <<< "$TARGET_BRANCHES_STRING" # Convert string to array
+
+      configure_git # Configure Git user details
+
+      # Checkout the source branch to ensure the triggering commit is at HEAD
+      log_section "Checking out source branch: $SOURCE_BRANCH_NAME"
+      if ! git checkout -f "$SOURCE_BRANCH_NAME" > /dev/null 2>&1; then # Added quotes for safety
+        log_error "Failed to checkout source branch: $SOURCE_BRANCH_NAME. This is critical."
+        echo "##vso[task.setvariable variable=CherryPickStatus;isOutput=true]FAILED"
+        exit 1
+      fi
+      
+      # Arrays to track the status of each target branch
+      failed_branches=()
+      failed_reasons=()
+      picked_branches=()
+      existing_branches=()
+      empty_branches=()
+      skipped_self_pick_branches=()
+      skipped_manual_branches=() # Added for the new skip type
+      
+      echo "Individual branch results:"
+      for target_branch in "${BRANCHES[@]}"; do
+        # This check is technically redundant here because we already skipped if source == target earlier
+        # But it acts as an extra safeguard if the logic were to change.
+        if [ "$SOURCE_BRANCH_NAME" == "$target_branch" ]; then
+          log_debug "Skipping cherry-pick to '$target_branch' as it's the same as the source branch '$SOURCE_BRANCH_NAME'."
+          skipped_self_pick_branches+=("$target_branch")
+          echo "- $target_branch: SKIPPED (Source equals target)"
+          continue
+        fi
+
+        status=$(process_branch "$target_branch" 2>&1) # Run the cherry-pick for the target branch
+        result=$? # Capture exit status
+        
+        clean_status=$(echo "$status" | grep -v "##\[" | tail -1) # Extract the last line as status
+
+        echo "- $target_branch: $clean_status"
+        
+        # Categorize results
+        if [[ "$clean_status" == SUCCESS* ]]; then picked_branches+=("$target_branch");
+        elif [[ "$clean_status" == ALREADY_EXISTS* ]]; then existing_branches+=("$target_branch");
+        elif [[ "$clean_status" == EMPTY* ]]; then empty_branches+=("$target_branch");
+        elif [[ "$clean_status" == FAILED* ]]; then
+          failed_branches+=("$target_branch");
+          failed_reasons+=("$clean_status");
+        else
+          failed_branches+=("$target_branch");
+          failed_reasons+=("Unknown error: $clean_status");
+        fi
+
+        # Re-checkout the source branch for the next iteration (if multiple targets)
+        log_debug "Re-checking out source branch '$SOURCE_BRANCH_NAME' for next operation."
+        if ! git checkout -f "$SOURCE_BRANCH_NAME" > /dev/null 2>&1; then # Added quotes for safety
+          log_error "Failed to re-checkout source branch: $SOURCE_BRANCH_NAME after processing '$target_branch'. This might affect subsequent operations."
+        fi
+      done
+      
+      # Final Summary for Pipeline Logs
+      echo "===== CHERRY-PICK SUMMARY ====="
+      echo "Successfully cherry-picked: ${#picked_branches[@]}"
+      [[ ${#picked_branches[@]} -gt 0 ]] && printf "   - %s\n" "${picked_branches[@]}"
+      
+      echo "Already had the commit: ${#existing_branches[@]}"
+      [[ ${#existing_branches[@]} -gt 0 ]] && printf "   - %s\n" "${existing_branches[@]}"
+      
+      echo "Empty cherry-picks (no changes): ${#empty_branches[@]}"
+      [[ ${#empty_branches[@]} -gt 0 ]] && printf "   - %s\n" "${empty_branches[@]}"
+
+      echo "Skipped (source equals target): ${#skipped_self_pick_branches[@]}"
+      [[ ${#skipped_self_pick_branches[@]} -gt 0 ]] && printf "   - %s\n" "${skipped_self_pick_branches[@]}"
+
+      echo "Skipped (manually via tag): ${#skipped_manual_branches[@]}" # Display new skip type
+      [[ ${#skipped_manual_branches[@]} -gt 0 ]] && printf "   - %s\n" "${skipped_manual_branches[@]}"
+      
+      # Determine final status for the CherryPickStatus output variable
+      if [[ ${#failed_branches[@]} -gt 0 ]]; then
+        for i in "${!failed_branches[@]}"; do
+          echo "   - ${failed_branches[$i]}: ${failed_reasons[$i]}"
+        done
+        log_error "One or more cherry-pick operations failed. Please check the logs above."
+        echo "##vso[task.setvariable variable=CherryPickStatus;isOutput=true]FAILED" # Set output variable for failure
+        exit 1 # Fail the pipeline job
+      else
+        log_section "Cherry-pick process completed successfully"
+        # If the script reached here, it means no cherry-pick operations failed.
+        # The 'SKIPPED_MANUALLY' and 'SKIPPED_SELF' cases are handled by early exits above.
+        # Therefore, if we are here and no failures, the status is SUCCESS.
+        echo "##vso[task.setvariable variable=CherryPickStatus;isOutput=true]SUCCESS" # Set output variable for success
+        exit 0 # Succeed the pipeline job
+      fi
+    displayName: 'Cherry-pick changes dynamically'
+    timeoutInMinutes: 10
+    name: CherryPickScript # Name of this step to reference its output variable
+
+# --- EMAIL NOTIFICATION JOBS ---
+
+- job: SendSuccessEmail
+  displayName: 'Email on Cherry-Pick Success'
+  dependsOn: CherryPickJob # Runs after CherryPickJob completes
+  condition: and(succeeded('CherryPickJob'), eq(dependencies.CherryPickJob.outputs['CherryPickScript.CherryPickStatus'], 'SUCCESS')) # Only runs if CherryPickJob succeeded AND the script reported 'SUCCESS'
+  pool:
+    name: $(cherrypickemailagent) # Call from variable group
+
+  steps:
+  - checkout: none
+  - task: SendEmail@1 # Explicitly specify version for stability
+    displayName: 'Send Success Notification'
+    inputs:
+      To: '$(ucprovemail)' # Call from variable group
+      From: '$(SmtpFrom)' # Call from variable group
+      Subject: '� Cherry-Pick SUCCESS: $(RepoName) - $(CurrentBranch) to $(CherryPickTargetBranch)' # Call from variable group
+      Body: | # Use | for multi-line string
+        The automated cherry-pick pipeline completed successfully.
+
+        Repository: $(RepoName)
+        Source Branch: $(CurrentBranch)
+        Target Branch: $(CherryPickTargetBranch)
+        Triggering Commit: $(Build.SourceVersionMessage) ($(Build.SourceVersion))
+        
+        View Pipeline Run: $(System.CollectionUri)$(System.TeamProject)/_build/results?buildId=$(Build.BuildId)&view=results
+      BodyAsHtml: false
+      AddAttachment: false
+      SmtpServer: '$(SmtpServer)' # Call from variable group
+      SmtpUsername: '$(SmtpUsername)' # Call from variable group
+      SmtpPassword: '$(SmtpPassword)' # References secret variable from AutoCherryPickconfig group
+
+- job: SendFailureEmail
+  displayName: 'Email on Cherry-Pick Failure'
+  dependsOn: CherryPickJob
+  condition: or(failed('CherryPickJob'), eq(dependencies.CherryPickJob.outputs['CherryPickScript.CherryPickStatus'], 'FAILED')) # Runs if CherryPickJob failed OR the script reported 'FAILED'
+  pool:
+    name: $(cherrypickemailagent) # Call from variable group
+
+  steps:
+  - checkout: none
+  - task: SendEmail@1 # Explicitly specify version for stability
+    displayName: 'Send Failure Notification'
+    inputs:
+      To: '$(ucprovemail)' # Call from variable group
+      From: '$(SmtpFrom)' # Call from variable group
+      Subject: '❌ Cherry-Pick FAILED: $(RepoName) - $(CurrentBranch) to $(CherryPickTargetBranch)' # Call from variable group
+      Body: | # Use | for multi-line string
+        The automated cherry-pick pipeline encountered an error or conflict.
+        
+        Repository: $(RepoName)
+        Source Branch: $(CurrentBranch)
+        Target Branch: $(CherryPickTargetBranch)
+        Triggering Commit: $(Build.SourceVersionMessage) ($(Build.SourceVersion))
+        
+        View Pipeline Run: $(System.CollectionUri)$(System.TeamProject)/_build/results?buildId=$(Build.BuildId)&view=results
+        
+        ---
+        Action Required: Please review the pipeline logs for details on the failure (e.g., merge conflicts, push errors).
+      BodyAsHtml: false
+      AddAttachment: false
+      SmtpServer: '$(SmtpServer)' # Call from variable group (corrected from SmttServer)
+      SmtpUsername: '$(SmtpUsername)' # Call from variable group
+      SmtpPassword: '$(SmtpPassword)'
+
+# --- NEW JOB FOR MANUAL SKIP EMAIL NOTIFICATION ---
+- job: SendManualSkipEmail
+  displayName: 'Email on Manual Cherry-Pick Skip'
+  dependsOn: CherryPickJob
+  condition: and(succeeded('CherryPickJob'), eq(dependencies.CherryPickJob.outputs['CherryPickScript.CherryPickStatus'], 'SKIPPED_MANUALLY'))
+  pool:
+    name: $(cherrypickemailagent) # Call from variable group
+
+  steps:
+  - checkout: none
+  - task: SendEmail@1 # Explicitly specify version for stability
+    displayName: 'Send Manual Skip Notification'
+    inputs:
+      To: '$(ucprovemail)' # Call from variable group
+      From: '$(SmtpFrom)' # Call from variable group
+      Subject: 'ℹ️ Cherry-Pick SKIPPED (Manual): $(RepoName) - $(CurrentBranch) to $(CherryPickTargetBranch)' # Call from variable group
+      Body: |
+        The automated cherry-pick pipeline was intentionally skipped for the following commit.
+        
+        Reason: Commit message contained '[skip cp]'.
+        
+        Repository: $(RepoName)
+        Source Branch: $(CurrentBranch)
+        Target Branch: $(CherryPickTargetBranch)
+        Triggering Commit: $(Build.SourceVersionMessage) ($(Build.SourceVersion))
+        
+        View Pipeline Run: $(System.CollectionUri)$(System.TeamProject)/_build/results?buildId=$(Build.BuildId)&view=results
+      BodyAsHtml: false
+      AddAttachment: false
+      SmtpServer: '$(SmtpServer)' # Call from variable group
+      SmtpUsername: '$(SmtpUsername)' # Call from variable group
+      SmtpPassword: '$(SmtpPassword)'
+
+# --- GOOGLE CHAT NOTIFICATION JOBS ---
+
+- job: SendSuccessGoogleChat
+  displayName: 'Google Chat on Cherry-Pick Success'
+  dependsOn: CherryPickJob
+  condition: and(succeeded('CherryPickJob'), eq(dependencies.CherryPickJob.outputs['CherryPickScript.CherryPickStatus'], 'SUCCESS'))
+  pool:
+    name: $(cherrypickagent) # Call from variable group
+
+  steps:
+  - checkout: none
+  - script: |
+      #!/bin/bash
+      set -euo pipefail # Added for robustness: exit on error, unset variables, pipeline errors
+
+      # Retrieve the Google Chat Webhook URL from the environment (passed securely)
+      # Assuming 'ucprovwebhook' is an environment variable or a variable from a group
+      WEBHOOK_URL="$(ucprovwebhook)" 
+      
+      # Construct the message text using global pipeline variables
+      MESSAGE_TEXT="*� Cherry-Pick Pipeline SUCCESS!*
+      Repo: $(RepoName)
+      Source Branch: $(CurrentBranch)
+      Target Branch: $(CherryPickTargetBranch)
+      Commit: $(Build.SourceVersionMessage) ($(Build.SourceVersion))
+      Pipeline Link: $(System.CollectionUri)$(System.TeamProject)/_build/results?buildId=$(Build.BuildId)&view=results"
+
+      # Construct the JSON payload for Google Chat (simple text message)
+      # Using printf to handle potential special characters in MESSAGE_TEXT more safely
+      JSON_PAYLOAD=$(printf '{"text": "%s"}' "$MESSAGE_TEXT")
+
+      echo "Sending success notification to: $WEBHOOK_URL"
+      curl -X POST -H "Content-Type: application/json" -d "$JSON_PAYLOAD" "$WEBHOOK_URL" -s -o /dev/null
+      if [ $? -ne 0 ]; then
+        echo "##[warning]Failed to send Google Chat notification to $WEBHOOK_URL"
+      fi
+    displayName: 'Send Google Chat Success Notification'
+
+- job: SendFailureGoogleChat
+  displayName: 'Google Chat on Cherry-Pick Failure'
+  dependsOn: CherryPickJob
+  condition: or(failed('CherryPickJob'), eq(dependencies.CherryPickJob.outputs['CherryPickScript.CherryPickStatus'], 'FAILED'))
+  pool:
+    name: $(cherrypickagent) # Call from variable group
+
+  steps:
+  - checkout: none
+  - script: |
+      #!/bin/bash
+      set -euo pipefail # Added for robustness
+
+      WEBHOOK_URL="$(ucprovwebhook)"
+      
+      MESSAGE_TEXT="*❌ Cherry-Pick Pipeline FAILURE!*
+      Repo: $(RepoName)
+      Source Branch: $(CurrentBranch)
+      Target Branch: $(CherryPickTargetBranch)
+      Commit: $(Build.SourceVersionMessage) ($(Build.SourceVersion))
+      Pipeline Link: $(System.CollectionUri)$(System.TeamProject)/_build/results?buildId=$(Build.BuildId)&view=results
+      
+      *Action Required:* Please check the pipeline logs for conflicts or errors."
+
+      JSON_PAYLOAD=$(printf '{"text": "%s"}' "$MESSAGE_TEXT")
+
+      echo "Sending failure notification to: $WEBHOOK_URL"
+      curl -X POST -H "Content-Type: application/json" -d "$JSON_PAYLOAD" "$WEBHOOK_URL" -s -o /dev/null
+      if [ $? -ne 0 ]; then
+        echo "##[warning]Failed to send Google Chat notification to $WEBHOOK_URL"
+      fi
+    displayName: 'Send Google Chat Failure Notification'
+
+# --- NEW JOB FOR MANUAL SKIP GOOGLE CHAT NOTIFICATION ---
+- job: SendManualSkipGoogleChat
+  displayName: 'Google Chat on Manual Cherry-Pick Skip'
+  dependsOn: CherryPickJob
+  condition: and(succeeded('CherryPickJob'), eq(dependencies.CherryPickJob.outputs['CherryPickScript.CherryPickStatus'], 'SKIPPED_MANUALLY'))
+  pool:
+    name: $(cherrypickagent) # Call from variable group
+
+  steps:
+  - checkout: none
+  - script: |
+      #!/bin/bash
+      set -euo pipefail # Added for robustness
+
+      WEBHOOK_URL="$(ucprovwebhook)"
+      
+      MESSAGE_TEXT="*ℹ️ Cherry-Pick Pipeline SKIPPED (Manual)!*
+      Reason: Commit message contained '[skip cp]'.
+      Repo: $(RepoName)
+      Source Branch: $(CurrentBranch)
+      Target Branch: $(CherryPickTargetBranch)
+      Commit: $(Build.SourceVersionMessage) ($(Build.SourceVersion))
+      Pipeline Link: $(System.CollectionUri)$(System.TeamProject)/_build/results?buildId=$(Build.BuildId)&view=results"
+
+      JSON_PAYLOAD=$(printf '{"text": "%s"}' "$MESSAGE_TEXT")
+
+      echo "Sending manual skip notification to: $WEBHOOK_URL"
+      curl -X POST -H "Content-Type: application/json" -d "$JSON_PAYLOAD" "$WEBHOOK_URL" -s -o /dev/null
+      if [ $? -ne 0 ]; then
+        echo "##[warning]Failed to send Google Chat notification to $WEBHOOK_URL"
+      fi
+    displayName: 'Send Google Chat Manual Skip Notification'

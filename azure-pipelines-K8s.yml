@@ -1,0 +1,208 @@
+#
+# Copyright Motorola Solutions, Inc. and/or Kodiak Networks, Inc.                                 
+# All Rights Reserved                                                                             
+# Motorola Solutions Confidential Restricted                                                      
+#
+trigger:
+  branches:
+    include:
+    - 'main'
+  paths:
+    include:
+    - '*'
+    exclude:
+    - 'Datacenter'
+    - 'azure-pipelines-datacenter.yml'
+    - 'Dockerfile-Datacenter'
+    - 'scripts/startup_corpsoapmgmt_datacenter.sh'
+    - 'src/main/Tools/consul-scripts/consul_CORPSOAPMgmt_datacenter.json'
+    - 'src/main/Tools/consul-scripts/corpmgmtcheck_datacenter.sh'
+
+resources:
+- repo: self
+
+variables:
+  appName: 'corpsoapmgmt'
+  component: 'poc-mcs'
+  owner: 'test'
+  AgentPool: 'buildvmsspool'
+  #AgentName: 'buildServerAgent'
+  imageRepository: 'redhat_ubi_rhel79_corpsoapmgmt'
+  dockerRegistryServiceConnection: 'kodiak repo'
+  containerRegistry: 'kodiakdockerregistry.azurecr.io'
+  dockerfilePath: '$(Build.SourcesDirectory)/Dockerfile-K8s'
+  major: 0
+  BuildStartTime: $[format('{0:ddMMyyyyHHmm}', pipeline.startTime)]
+  MAINBRANCHNAME: "$(Build.SourceBranchName)"
+  # minor: $[counter(variables['major'], 1)]
+  # tag: '$(major)_$(minor)'
+  bid: $[counter('buildCounter', 0)]
+  tag: "k$(MAINBRANCHNAME)_$(bid)_$(date +'%d%m%Y%H%M')"
+  gittagvar: "$(tag)"
+  azureMavenArtifactFeedName : 'maven_dev'
+  azureMavenArtifactUrl: 'https://pkgs.dev.azure.com/MSIKODIAK/_packaging/maven_dev/maven/v1'
+  DEPLOYMENT_TYPE: 'KUBERNETES'
+  platformjarversion: "$(MAINBRANCHNAME)"
+  consulsidecarartifactversion: "consulsidecar_$(MAINBRANCHNAME).tgz"
+  consulsidecarfeed: 'consulsidecar_prod'  
+  tgartifactFeedName: 'tg_dev'
+  
+pool:
+  name: $(AgentPool)
+#  demands:
+#  - agent.name -equals $(AgentName)
+  
+stages:
+- stage: CI
+  displayName: CI
+  jobs:
+  - job: BuildAppJar_BuildDockerImage_PublishArtifacts
+    steps:
+    - checkout: self
+      persistCredentials: true
+    - script:
+        sed -i "s,<branchName>,$(platformjarversion),g" $(system.defaultWorkingDirectory)/pom.xml;
+        sed -i "s,<azureMavenArtifactFeedName>,$(azureMavenArtifactFeedName),g" $(system.defaultWorkingDirectory)/pom.xml;
+        sed -i "s,<azureMavenArtifactUrl>,$(azureMavenArtifactUrl),g" $(system.defaultWorkingDirectory)/pom.xml;
+      displayName: replace azure maven repo details
+      failOnStderr: true 
+
+    - script:
+        sed -i "s,<DEPLOYMENT_TYPE>,$(DEPLOYMENT_TYPE),g" $(system.defaultWorkingDirectory)/src/main/Tools/consul-scripts/CORPSOAPMgmt.ctmpl;
+        mv $(system.defaultWorkingDirectory)/src/main/Tools/consul-scripts/consul_CORPSOAPMgmt_K8s.json $(system.defaultWorkingDirectory)/src/main/Tools/consul-scripts/consul_CORPSOAPMgmt.json;
+        mv $(system.defaultWorkingDirectory)/src/main/Tools/consul-scripts/corpmgmtcheck_K8s.sh $(system.defaultWorkingDirectory)/src/main/Tools/consul-scripts/corpmgmtcheck.sh;
+        mv $(system.defaultWorkingDirectory)/scripts/startup_corpsoapmgmt_K8s.sh $(system.defaultWorkingDirectory)/scripts/startup_corpsoapmgmt.sh;
+      displayName: replace tags and rearrange files
+      failOnStderr: true
+    
+    - task: MavenAuthenticate@0
+      displayName: 'Maven Authenticate'
+      inputs:
+        artifactsFeeds: maventest1,maven_dev
+
+    - script: |
+        cd $(system.defaultWorkingDirectory);
+        source ~/.bashrc
+        mvn -version
+        MAVEN_OPTS="-Xms512M -Xmx1024M -Xss2M -XX:MaxMetaspaceSize=1024M" mvn -U clean install
+      displayName: 'maven build'
+#      failOnStderr: true
+
+    - script: |
+        ls $(system.defaultWorkingDirectory)/dist;
+        mkdir -p $(system.defaultWorkingDirectory)/config
+      displayName: 'check CORPSOAPMgmt zip and create temp config'
+      failOnStderr: true
+
+    - script: |
+        cd $(system.defaultWorkingDirectory)/dist;unzip CORPSOAPMgmt.zip; ls $(system.defaultWorkingDirectory)/dist;
+        cp -R $(system.defaultWorkingDirectory)/dist/bin $(system.defaultWorkingDirectory)/config;
+        cp -R $(system.defaultWorkingDirectory)/dist/dat $(system.defaultWorkingDirectory)/config;
+        cp -R $(system.defaultWorkingDirectory)/dist/lib $(system.defaultWorkingDirectory)/config;
+        cp -R $(system.defaultWorkingDirectory)/dist/Tools $(system.defaultWorkingDirectory)/config;
+        cp $(system.defaultWorkingDirectory)/dist/dat/log4j2.xml $(system.defaultWorkingDirectory)/config/dat;
+      displayName: 'unzip and copy deps to config'
+      failOnStderr: true
+  
+    - task: UniversalPackages@0
+      inputs:
+        command: 'download'
+        downloadDirectory: '$(System.DefaultWorkingDirectory)/config'
+        feedsToUse: 'internal'
+        vstsFeed: '7a44a337-68ef-4b2d-9000-efbe16a3470d/58418fee-50bf-4768-b612-b5b83a4422f2'
+        vstsFeedPackage: '98132b1a-5943-4bdf-bea6-771f95fb2bc8'
+        vstsPackageVersion: '11.0.2'
+
+    - bash: |
+        echo "##vso[task.setvariable variable=imagetag]$(tag)"
+
+    - task: Docker@2
+      displayName: Build and push an image to container registry
+      inputs:
+        command: buildAndPush
+        repository: $(imageRepository)
+        dockerfile: $(dockerfilePath)
+        containerRegistry: $(dockerRegistryServiceConnection)
+        tags: |
+          $(imagetag)
+
+    - script: |
+        mkdir -p $(Build.ArtifactStagingDirectory)/configmap/consul-dependency-$(appName) && cp -r $(System.DefaultWorkingDirectory)/config/Tools/consul-scripts/dependency/CORPSOAPMgmt.dependency $(Build.ArtifactStagingDirectory)/configmap/consul-dependency-$(appName);
+        mkdir -p $(Build.ArtifactStagingDirectory)/configmap/consul-templated-$(appName) && cp $(System.DefaultWorkingDirectory)/config/Tools/consul-scripts/application.json $(Build.ArtifactStagingDirectory)/configmap/consul-templated-$(appName);
+        mkdir -p $(Build.ArtifactStagingDirectory)/configmap/consul-ctmpl-$(appName) && cp $(System.DefaultWorkingDirectory)/config/Tools/consul-scripts/{CORPSOAPMgmt.ctmpl,peg-config.ctmpl,spring_monitor_service.ctmpl} $(Build.ArtifactStagingDirectory)/configmap/consul-ctmpl-$(appName);
+      displayName: 'copy artifacts to artifacts directory'
+      failOnStderr: true
+
+    - task: UniversalPackages@0
+      inputs:
+        command: 'download'
+        downloadDirectory: '$(System.DefaultWorkingDirectory)'
+        vstsFeed: '$(consulsidecarfeed)'
+        vstsFeedPackage: '$(consulsidecarartifactversion)'
+        vstsPackageVersion: '0.0.*'
+
+    - task: KubectlInstaller@0
+      displayName: Kubectl installer
+      inputs: 
+        kubectlVersion: latest
+
+    - script: 
+        cp -r $(System.DefaultWorkingDirectory)/K8s/deploy.yml $(System.DefaultWorkingDirectory)/consulsidecars;
+        kubectl kustomize $(System.DefaultWorkingDirectory)/consulsidecars/. >$(System.DefaultWorkingDirectory)/consulsidecars/finaldeploy.yml;
+        cat $(System.DefaultWorkingDirectory)/consulsidecars/finaldeploy.yml;
+        cp -r $(System.DefaultWorkingDirectory)/consulsidecars/finaldeploy.yml  $(Build.ArtifactStagingDirectory)/deploy.yml;
+        cp -r $(system.defaultWorkingDirectory)/consulsidecars/Resource_Limits.json $(Build.ArtifactStagingDirectory)/Resource_Limits.json;
+        cp -r $(System.DefaultWorkingDirectory)/K8s/service.yml $(Build.ArtifactStagingDirectory)
+      displayName: 'kubectl kustomize'
+      failOnStderr: true
+    
+    - script: |
+        lowerCaseBranch=`echo "$(Build.SourceBranchName)" | tr '[:upper:]' '[:lower:]'`;
+        alteredBranchname=` sed "s/_/-/g" <<< "$lowerCaseBranch"`;
+        if [[ $(Build.SourceBranchName) == "master" ]];then sed -i "s/-<branch_name>//g" $(Build.ArtifactStagingDirectory)/*.yml; else sed -i "s/<branch_name>/$alteredBranchname/g" $(Build.ArtifactStagingDirectory)/*.yml; fi
+        sed -i "s/<imagename:tag>/$(containerRegistry)\/$(imageRepository):$(imagetag)/g" $(Build.ArtifactStagingDirectory)/*.yml
+        sed -i "s/<app-name>/$(appName)/" $(Build.ArtifactStagingDirectory)/*.yml
+        sed -i "s/<component>/$(component)/" $(Build.ArtifactStagingDirectory)/*.yml
+        sed -i "s/<owner>/$(owner)/" $(Build.ArtifactStagingDirectory)/*.yml
+        sed -i "s/<src_branch_name>/\"$(Build.SourceBranchName)\"/" $(Build.ArtifactStagingDirectory)/*.yml
+        sed -i "s/<repo-name>/$(Build.Repository.Name)/" $(Build.ArtifactStagingDirectory)/*.yml
+      displayName: 'replace variable tags in deploy.yml'
+      failOnStderr: true
+  
+    - task: UniversalPackages@0
+      displayName: 'Publish deploy files to tg artifacts'
+      inputs:
+        command: 'publish'
+        publishDirectory: '$(Build.ArtifactStagingDirectory)'
+        feedsToUsePublish: 'internal'
+        vstsFeedPublish: '$(tgartifactFeedName)'
+        vstsFeedPackagePublish: '$(appName)_$(Build.SourceBranchName)_k8'
+        versionOption: 'patch'
+        publishedPackageVar: 'ARTIFACTDETAILS'
+    
+    - bash: echo "##vso[task.setvariable variable=reponame]$(echo $(Build.Repository.Name)|tr '[:upper:]' '[:lower:]')"
+      displayName: Convert repo name to lower case
+ 
+    - script: |
+         echo "Published artifact details : $(ARTIFACTDETAILS)"
+         echo $(echo $(ARTIFACTDETAILS) | sed 's/ /:/g') > $(Build.ArtifactStagingDirectory)/$(reponame)_$(Build.SourceBranchName)_k8.dat
+      displayName: 'artifact details'
+      failOnStderr: true
+
+    - task: UniversalPackages@0
+      inputs:
+        command: 'publish'
+        publishDirectory: '$(Build.ArtifactStagingDirectory)/$(reponame)_$(Build.SourceBranchName)_k8.dat'
+        feedsToUsePublish: 'internal'
+        vstsFeedPublish: 'K8_ARTF'
+        vstsFeedPackagePublish: '$(reponame)_$(Build.SourceBranchName)_k8.dat'
+        versionOption: 'patch'
+      displayName: Publish updated individual image dat file artifact
+    - bash:
+        echo "##vso[task.setvariable variable=gittag]$(gittagvar)"
+    - script: |
+        if [ ! -z $(gittagvar) ];then
+          git tag $(gittag)
+          git push origin $(gittag)
+        fi
+      workingDirectory: $(Build.SourcesDirectory)

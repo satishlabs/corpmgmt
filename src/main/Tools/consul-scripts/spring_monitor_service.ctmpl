@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Copyright Motorola Solutions, Inc. and/or Kodiak Networks, Inc.
+All Rights Reserved
+Motorola Solutions Confidential Restricted
+-->
+<beans xmlns="http://www.springframework.org/schema/beans"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+ xmlns:task="http://www.springframework.org/schema/task"
+ xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-4.0.xsd
+                            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-4.0.xsd
+                            http://www.springframework.org/schema/task http://www.springframework.org/schema/task/spring-task-4.0.xsd">
+  
+ 
+  <bean id="threadPoolScheduler"  class="org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler" scope="prototype"> </bean>
+
+  <bean id="baseMonitor"  class="com.kodiak.microservices.platform.healthmanager.monitor.KnMonitor" scope="prototype" abstract="true">
+  	<property name="taskScheduler" ref="threadPoolScheduler"> </property> 
+  </bean>
+  
+  <bean id="rmqMonitor" class="com.kodiak.microservices.platform.healthmanager.monitor.KnRmqMonitor"  parent="baseMonitor">
+  	<property name="serviceType" value="RMQ_SERVICE_MONITOR"> </property>
+  	<property name="fqdn" value="{{  keyOrDefault "##COUNTRYCODE##/##CLUSTERID##/RMQ_BROKER_FQDN" "" }}"> </property>
+  	<property name="port" value="5672"></property>
+  	<property name="monitoringPeriodInMilliSec" value="61000"></property>
+  	<property name="failCountThreshold" value="3"></property>
+  </bean>
+  
+  
+  <context:annotation-config/>                       
+  </beans>

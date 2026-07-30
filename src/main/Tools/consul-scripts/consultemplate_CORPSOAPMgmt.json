@@ -1,0 +1,24 @@
+log_level = "INFO"
+template {
+  source = "/DG/activeRelease/Tools/consul-conf/CORPSOAPMgmt.ctmpl"
+  destination = "/DG/activeRelease/dat/CORPSOAPMgmt.properties"
+}
+template {
+  source = "/DG/activeRelease/Tools/consul-conf/peg-config.ctmpl"
+  destination = "/DG/activeRelease/dat/peg-config.properties"
+}
+template {
+  source = "/DG/activeRelease/Tools/consul-conf/CommonConfig.ctmpl"
+  destination = "/DG/activeRelease/dat/CommonConfig.properties"
+}
+template {
+  source = "/DG/activeRelease/Tools/consul-conf/manageservice.ctmpl"
+  destination = "/DG/activeRelease/dat/manageservice.properties"
+  command = "sudo sh /DG/activeRelease/Tools/consul-scripts/manageservice.sh >>/DGlogs/manageservice.log 2>>/DGlogs/manageservice.log"
+  command_timeout = "60s"
+  backup = true
+}
+template {
+  source = "/DG/activeRelease/Tools/consul-conf/spring_monitor_service.ctmpl"
+  destination = "/DG/activeRelease/dat/spring_monitor_service.xml"
+}

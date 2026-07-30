@@ -1,0 +1,1393 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Copyright Motorola Solutions, Inc. and/or Kodiak Networks, Inc.
+All Rights Reserved
+Motorola Solutions Confidential Restricted
+-->
+
+<error-mapping-configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                             xsi:noNamespaceSchemaLocation="..\schema\error-config.xsd">
+    <error-config error-code="KNEC-WPT-WS-SUCCESS">
+        <service-error-code>00000</service-error-code>
+        <message>Success</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-PARAM_VALIDATION_FAILED">
+        <service-error-code>24501</service-error-code>
+        <message>Input parameter validation failed</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INVALID_VALIDATION_RULE">
+        <service-error-code>0011</service-error-code>
+        <message>Internal Server Configuration failed</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INTERNAL_SERVER_ERROR">
+        <service-error-code>-24001</service-error-code>
+        <message>Internal Server Error</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-REQUEST-TIMED-OUT">
+        <service-error-code>-24003</service-error-code>
+        <message>Request Time out</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-CONTACT-DOES-NOT-EXIST-ERROR">
+        <service-error-code>KNEC-WPT-WS-XXXXXX</service-error-code>
+        <message>XXXXXX</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-CORP-DOES-NOT-EXIST-ERROR">
+        <service-error-code>24651</service-error-code>
+        <message>Invalid Corporate profile</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SUB-LIST-DOES-NOT-EXIST-ERROR">
+        <service-error-code>24657</service-error-code>
+        <message>Invalid Sublist(s)</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INVALID-POC-SUBSCRIBER-ERROR">
+        <service-error-code>24654</service-error-code>
+        <message>Invalid PoC Subscriber(s)</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SUBLIST-NOT-MAPPED-TO-SUBSCRIBER-ERROR">
+        <service-error-code>24663</service-error-code>
+        <message>Sublist not associated with Subscriber</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SUBLIST-COUNT-LIMIT-EXCEEDED">
+        <service-error-code>24662</service-error-code>
+        <message>Max allowed CorpLists limit exceeded</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SUBSCRIBER-NOT-PART-OF-CORP-ERROR">
+        <service-error-code>24652</service-error-code>
+        <message>Subscriber(s) is not part of Corporation</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAX-CONTACT-SIZE-REACHED-ERROR">
+        <service-error-code>24656</service-error-code>
+        <message>Contact list size exceeding max allowed contacts limit</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SUBLIST-ALREADY-MAPPED-ERROR">
+        <service-error-code>24659</service-error-code>
+        <message>Sublist(s) already pushed to Subscriber</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INVALID_SUBSCRIBER_CONTACTS-ERROR">
+        <service-error-code>24655</service-error-code>
+        <message>Removed contact(s) does not exist for the Subscriber</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INVALID-SUBSCRIBER-SUBLISTS">
+        <service-error-code>24658</service-error-code>
+        <message>Removed Sublist(s) does not exist for the Subscriber</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-DOCUMENT-UPTO-DATE-ERROR">
+        <service-error-code>24678</service-error-code>
+        <message>No modification since last retrieval</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-VERSION-ID-MISMATCH-ERROR">
+        <service-error-code>24679</service-error-code>
+        <message>VersionId Mismatch</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SUBLIST_LIST_DOES_NOT_EXIST">
+        <service-error-code>24666</service-error-code>
+        <message>No Sublist exists for the Corporate</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-NO-DISTRIBUTION-FOR-SUBLIST">
+        <service-error-code>24667</service-error-code>
+        <message>No distribution found for the Sublist</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SUBLIST-DOES-NOT-BELONG-TO-CORP">
+        <service-error-code>24672</service-error-code>
+        <message>Removed Sublist(s) is not part of the Group</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SUBLIST-ALREADY-EXISTS">
+        <service-error-code>24660</service-error-code>
+        <message>Sublist name already exists for the Corporation</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SUBLIST-CONTACT-LIMIT-EXCEEDED">
+        <service-error-code>24661</service-error-code>
+        <message>Sublist size exceeds Max allowed limit</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SUBLIST-SUBSCRIBER-DOES-NOT-EXIST">
+        <service-error-code>24665</service-error-code>
+        <message>Removed contact(s) does not exist in the Sublist</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INVALID-EXT-SUBSCRIBERS">
+        <service-error-code>24676</service-error-code>
+        <message>External Contact(s) is not part of the Corporation</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-GROUP-MEMBERS-LIST-DOES-NOT-EXIST">
+        <service-error-code>24680</service-error-code>
+        <message>No members found for Group</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SAME-CORPORATE-MEMBERS-FOUND">
+        <service-error-code>24675</service-error-code>
+        <message>Contact(s) can't belong to the same Corporation</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MDN-DOESNOT-BELONG-TO-GROUP">
+        <service-error-code>24681</service-error-code>
+        <message>Subscriber Does not belong to group</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MEMBER-CANNOT-ACCESS-GROUP">
+        <service-error-code>24682</service-error-code>
+        <message>External Contact cannot view group details</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-EXTERNAL-MEMBERS-EXISTS-FOR-CORPORATION">
+        <service-error-code>24683</service-error-code>
+        <message>External Contact(s) already exists for corporation</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-EXTERNAL-CONTACT-COUNT-EXCEEDED">
+        <service-error-code>24684</service-error-code>
+        <message>Max allowed external contacts exceeded</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INVALID-SUBSCRIPTION-TYPE">
+        <service-error-code>24685</service-error-code>
+        <message>Invalid Subscription type</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-GROUP-DOES-NOT-EXIST">
+        <service-error-code>24670</service-error-code>
+        <message>Group does not exists</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-NO-GROUP-EXISTS">
+        <service-error-code>24673</service-error-code>
+        <message>No Group exists for the Corporation</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-GROUP-MEMBER-LIMIT-EXCEEDED">
+        <service-error-code>24669</service-error-code>
+        <message>Max members allowed limit exceeded for the group</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-GROUP-ALREADY_EXIST">
+        <service-error-code>24687</service-error-code>
+        <message>Group name already exists for the Corporation</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAX-GROUPS-REACHED">
+        <service-error-code>24668</service-error-code>
+        <message>Max Group Limit exceeded for the corporation</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAX-GROUPS-PER-MEM-REACHED">
+        <service-error-code>24686</service-error-code>
+        <message>Max groups per subscriber limit exceeded</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAX-GROUP-MEMBER-DOES-NOT-EXIST">
+        <service-error-code>24671</service-error-code>
+        <message>Removed member(s) does not exist in Group</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-ERROR-SUBSCRIBER-NOT-PART-CORP-NOR-EXTERNAL">
+        <service-error-code>24677</service-error-code>
+        <message>Subscriber(s) is neither part of Corporation nor External contact</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-ERROR-CODE-NO-GROUP-EXISTS-FOR-SUBSCRIBER">
+        <service-error-code>24674</service-error-code>
+        <message>No Group exists for the Subscriber</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-UNAUTHORISED-CORPORATE">
+        <service-error-code>24689</service-error-code>
+        <message>Unauthorized Corporate</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MINIMUM-MEMBER">
+        <service-error-code>24688</service-error-code>
+        <message>Insufficient member passed in request</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-EXTERNAL-SUPERVISOR-NOT-ALLOWED">
+        <service-error-code>24695</service-error-code>
+        <message>External Contact(s) can not be a supervisor</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SUPERVISOR-NOT-EXIST-FOR-GROUP">
+        <service-error-code>24701</service-error-code>
+        <message>Supervisor is not part of the group.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAXIMUM_DISPATCHER-EXCEEDED-FOR-GROUP">
+        <service-error-code>24703</service-error-code>
+        <message>Maximum Dispatcher Exceeded for Dispatch Group.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-DISPATCHER-NOT-EXIST-FOR-GROUP">
+        <service-error-code>24704</service-error-code>
+        <message>Atleast one Dispatcher required for the dispatch group.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-DISPATCHER-NOT-DISPATCH-CLIENT">
+        <service-error-code>24700</service-error-code>
+        <message>Subscriber is not a Dispatch Subscriber.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-DISPATCHER-NOT-ALLOWED-IN-STANDARD-GRP">
+        <service-error-code>24692</service-error-code>
+        <message>Dispatch/3rd Party Dispatcher subscriber can not be part of Standard Group.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-EXTERNAL-CONTACT-CANNOT-BE-DISPATCHER">
+        <service-error-code>24702</service-error-code>
+        <message>External Contact(s) can not be a Dispatcher/3rd Party Dispatcher.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-DISPATCHER-SUBSCRIBER-CANNOT-BE-PART-OF-SUBLIST">
+        <service-error-code>24693</service-error-code>
+        <message>Dispatch/3rd Party Dispatcher subscriber can not be part of Sublist.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SUBSCRIBERS_EMAIL_NOT_FOUND">
+        <service-error-code>24694</service-error-code>
+        <message>Subscriber Email ID not found.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-DEACTIVATED_SUBSCRIBERS_NOT_ALLOWED">
+        <service-error-code>24706</service-error-code>
+        <message>Subscriber is deactivated.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAX-CONTACT-PER-REQUEST-EXCEEDED">
+        <service-error-code>24691</service-error-code>
+        <message>Contacts/Members in the request exceeds the maximum contacts allowed per request.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAX-DISPATCH-GROUP-LIMIT-EXCEEDED">
+        <service-error-code>24709</service-error-code>
+        <message>Max Dispatch Group limit reached.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-DISPTACH-FEATURE-DISABLED">
+        <service-error-code>24708</service-error-code>
+        <message>Dispatch Group feature disabled.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAX-MAX-DISPATCH-GROUPS-MEM-REACHED">
+        <service-error-code>24710</service-error-code>
+        <message>Max members per Dispatch group limit exceeded.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-DISPTACH-MEMBER-PROPERTY-CANNOT-CHANGE">
+        <service-error-code>24711</service-error-code>
+        <message>Dispatcher/3rd Party Dispatcher member property can not be changed.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INVALID_SUBSCRIBER_CLIENT_TYPE">
+        <service-error-code>24713</service-error-code>
+        <message>Invalid Client Type.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-DISPATCHER-SUBSCRIBER-CANNOT-BE-ADDED-AS-EXTERNAL-CONTACT">
+        <service-error-code>24698</service-error-code>
+        <message>Dispatcher/3rd Party Dispatcher subscribers can not be added as external contact.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-PARTIAL_SUCCESS_SENDING_MAIL_FAILURE">
+        <service-error-code>24707</service-error-code>
+        <message>Activation Code saved. Sending email failed</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INTEROP-NOT-INTEROP-CLIENT">
+        <service-error-code>24719</service-error-code>
+        <message>Subscriber is not a InterOP subscriber.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MULTIPLE-INTEROP-NOT-ALLOWED-FOR-GROUP">
+        <service-error-code>24717</service-error-code>
+        <message>Multiple InterOP not allowed.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-IEXTERNAL-CONTACT-CANNOT-BE-INTEROP">
+        <service-error-code>24721</service-error-code>
+        <message>External Contact(s) can not be an InterOP.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INTEROP-SUBSC-CANNOT-BE-PART-OF-MULTIPLE-GRP">
+        <service-error-code>24718</service-error-code>
+        <message>InterOP subscriber can not be part of multiple groups.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INTEROP-SUBS-CANNOT-ADDED-IN-CONTACT">
+        <service-error-code>24715</service-error-code>
+        <message>InterOP Subscriber can not be added</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INTEROP-MEMBER-PROPERTY-CANNOT-CHANGE">
+        <service-error-code>24720</service-error-code>
+        <message>InterOP member property can not be changed.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-GROUP-TYPE-CHG-NOT-ALLOWED">
+        <service-error-code>24722</service-error-code>
+        <message>Group type change not allowed.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-THRESHOLD-LIMIT-REACHED-ERROR">
+        <service-error-code>24723</service-error-code>
+        <message>Request threshold limit reached.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-ATLEAST-ONE-SHOULD-BE-PART-OF-CORP">
+        <service-error-code>24724</service-error-code>
+        <message>Atleast one member should be part of the corporation</message>
+    </error-config>
+     <error-config error-code="KNEC-WPT-WS-INVALID-ACTIVATION-CODE">
+        <service-error-code>24725</service-error-code>
+        <message>Activation code is invalid</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SENDING-MAIL-FAILURE">
+        <service-error-code>24712</service-error-code>
+        <message>Sending email failed</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SYSTEM-TGS-FEATURE-DISABLE">
+        <service-error-code>24753</service-error-code>
+        <message>System level TGS feature disabled</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SUBS-TGS-SERVER-BIT-DISABLE">
+        <service-error-code>24754</service-error-code>
+        <message>Subscriber TGS Server feature is disabled.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-OPERATION-NOTALLOWED-FOR-EXTERNAL-CONTACT">
+        <service-error-code>24725</service-error-code>
+        <message>Operation not allowed for External contact.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAX-GROUP-PER-SUBSCRIBER-LIMIT-REACHED">
+        <service-error-code>24726</service-error-code>
+        <message>Max camped group per subscriber limit  reached</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-GROUP-ALREADY-CAMPED">
+        <service-error-code>24727</service-error-code>
+        <message>Group(s) already camped to Subscriber</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-GROUP-NOT-CAMPED-TO-SUBSCRIBER">
+        <service-error-code>24728</service-error-code>
+        <message>Group(s) not camped to subscriber.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INVALID-MODIFIED-CAMPED-GRP">
+        <service-error-code>24741</service-error-code>
+        <message>Modified Group(s) not in scan list</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INVALID-REMOVED-CAMPED-GRP">
+        <service-error-code>24742</service-error-code>
+        <message>Removed Group(s) not in scan list</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INVALID-PRIORITY-RANGE">
+        <service-error-code>24743</service-error-code>
+        <message>Priority assigned not in range</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-DUPLICATE-PRIORITY">
+        <service-error-code>24556</service-error-code>
+        <message>Duplicate priority not allowed</message>
+    </error-config>
+     <error-config error-code="KNEC-WPT-WS-MAX-SCAN-LIST-SIZE-EXCEEDED">
+        <service-error-code>24744</service-error-code>
+        <message>Max Scanlist size exceeded</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-OPERATION-NOTALLOWED-FOR-EXTERNAL-CONTACT">
+        <service-error-code>24731</service-error-code>
+        <message>Operation not allowed for External contact.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-LARGER-CORP-SIZE">
+        <service-error-code>24732</service-error-code>
+        <message>Filter type 0 not supported for the large corporation.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-FETCH-SIZE-MAX-LIMIT">
+        <service-error-code>24733 </service-error-code>
+        <message>Fetch size exceeds the max allowed value.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAX_EXTERNAL_SUBSCR_LIMIT">
+        <service-error-code>24739</service-error-code>
+        <message>Max allowed external subscribers exceeded.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INVALID_EXTERNAL_SUBS_TYPE">
+        <service-error-code>24740</service-error-code>
+        <message>Subscriber type not allowed.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-CORP_EXT_CONTACT_BIT_DISABLED">
+        <service-error-code>24734</service-error-code>
+        <message>Contact management is not allowed for one or more External contact(s).</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-CORP_CONTACT_TGS_BIT_DISABLED">
+        <service-error-code>24738</service-error-code>
+        <message>TGS feature is not supported for one or more External contact(s) group members</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-CORP_EXT_CONTACT_SUPERVISOR_BIT_DISABLED">
+        <service-error-code>24737</service-error-code>
+        <message>Supervisor not allowed for one or more external contact(s).</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-CORP_EXT_CONTACT_DISP_MEMBER_BIT_DISABLED">
+        <service-error-code>24736</service-error-code>
+        <message>Dispatch/3rd Party Dispatcher Group member is not allowed for one or more external contact(s).</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-CORP_EXT_CONTACT_PRE_ARRANGD_GROUP_BIT_DISABLED">
+        <service-error-code>24735</service-error-code>
+        <message>Group management is not allowed for one or more external contact(s).</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-CORP-EXT-SUBLIST-ADD-BIT-DISABLED">
+        <service-error-code>24745</service-error-code>
+        <message>One or more external Subscriber/Contact cannot be added to sublist.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SCAN_LIST_INVALID_GROUP_TYPE">
+        <service-error-code>24752</service-error-code>
+        <message>Broadcast Group(s) not allowed.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-BROADCAST_GROUP_SYS_FEATURE_DISABLED">
+        <service-error-code>24745</service-error-code>
+        <message>Broadcast Group feature is disabled.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAX_BROADCAST_GROUP_SIZE_REACHED">
+        <service-error-code>24747</service-error-code>
+        <message>Max member per Broadcast Group reached.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-EXTCONTACT_PROFILE_BROADCASTER_BIT_DISABLED">
+        <service-error-code>24748</service-error-code>
+        <message>Broadcaster feature is disabled for one or more External Contact(s) profile.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SUBSCRIBERS_BROADCASTER_FEATURE_DISABLED">
+        <service-error-code>24746</service-error-code>
+        <message>Broadcaster feature disables for Broadcaster(s)</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-GROUP_BROADCASTER_NOT_EXIST">
+        <service-error-code>24749</service-error-code>
+        <message>Broadcaster(s) not part of the group.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-GROUP_MODIFIED_MEMBER_NOT_EXIST">
+        <service-error-code>24751</service-error-code>
+        <message>Modified Member(s)  not part of the group.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-ATLEAST_ONE_BROADCSTER_REQUIRED">
+        <service-error-code>24750</service-error-code>
+        <message>Atleast one Broadcaster required for Broadcast Group.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SERVER_BUSY">
+        <service-error-code>-24002</service-error-code>
+        <message>Server busy. Please try after some time</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MEMBER_MDN_INVALID_CLIENT_TYPE">
+        <service-error-code>24757</service-error-code>
+        <message>Member Mdn is of the invalid client type</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-GROUP_MDN_EXISTS_IN_GROUP">
+        <service-error-code>24756</service-error-code>
+        <message>SGMdn/SGMdnPatch cannot be part of multiple group</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-GROUP_MDN_LIMIT_EXCEEDED">
+        <service-error-code>24758</service-error-code>
+        <message>Max group mdn per group limit exceeded</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-CORPORATE_NOT_LINKED">
+        <service-error-code>24759</service-error-code>
+        <message>Corporate is not linked to the gateway</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-CORPORATE_BLOCKED">
+        <service-error-code>24760</service-error-code>
+        <message>Corporate is Blocked</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-CUSTOM_NOT_INSTALLED">
+        <service-error-code>24761</service-error-code>
+        <message>Custom is not installed. Operation  not allowed.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-DUPLICATE-CHANNEL">
+        <service-error-code>24564</service-error-code>
+        <message>Duplicate channel not allowed</message>
+    </error-config>
+     <error-config error-code="KNEC-WPT-WS-INVALID-CHANNEL-RANGE">
+        <service-error-code>24762</service-error-code>
+        <message>Channel assigned not in range</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAX-CHANNEL-LIST-SIZE-EXCEEDED">
+        <service-error-code>24763</service-error-code>
+        <message>Max channel list size exceeded</message>
+    </error-config>
+
+    <error-config error-code="KNEC-WPT-WS-INVALID-CHANNEL">
+        <service-error-code>24562</service-error-code>
+        <message>Invalid channel</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-GROUP-ALREADY-CHANNELED">
+        <service-error-code>24764</service-error-code>
+        <message>Group(s) already channeled to Subscriber</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INVALID-MODIFIED-CHANNEL-GRP">
+        <service-error-code>24765</service-error-code>
+        <message>Modified Group(s) not in channel list</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INVALID-REMOVED-CHANNEL-GRP">
+        <service-error-code>24766</service-error-code>
+        <message>Removed Group(s) not in channel list</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SUBS-NOT-BROADCASTER">
+        <service-error-code>24767</service-error-code>
+        <message>Subscriber is not a broadcaster</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-BCGROUP-NOT-ALLOWED-SCANLIST">
+        <service-error-code>24768</service-error-code>
+        <message>Broadcast Group(s) not allowed in scan list</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-LOCWATCHER-DISABLED-SYSTEM-LEVEL">
+        <service-error-code>24769</service-error-code>
+        <message>System Level LocWatcher Feature is disabled</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INVALID-CLIENT-TYPE-FOR-LOCWATCHER">
+        <service-error-code>24770</service-error-code>
+        <message>Invalid Client Type for LocWatcher</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-CORP-EXT-CONTACT-LOCWATCHER-BIT-DISABLED">
+        <service-error-code>24771</service-error-code>
+        <message>LocWatcher not allowed for one or more external contact(s).</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAXIMUM-LOCWATCHER-EXCEEDED-FOR-GROUP">
+        <service-error-code>24772</service-error-code>
+        <message>Max LocWatcher per Group limit reached.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-NO-CHANGE-IN-CLIENT-TYPE">
+        <service-error-code>24773</service-error-code>
+        <message>No Change in Client Type</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SYSTEM-LEVEL-CONVERGED-CLIENT-FEATURE-DISABLED">
+        <service-error-code>24774</service-error-code>
+        <message>Converged Client Feature disabled</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-CLIENT-TYPE-DISABLED">
+        <service-error-code>24775</service-error-code>
+        <message>Subscriber Client type disabled</message>
+    </error-config>
+     <error-config error-code="KNEC-WPT-WS-INVALID_REQUEST_DATA">
+        <service-error-code>24502</service-error-code>
+        <message>Invalid Request Data</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-WEB-DISPATCHER-DISABLED-SYSTEM-LEVEL">
+        <service-error-code>24776</service-error-code>
+        <message>Web Dispatcher Feature Disabled</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-USER-ID-EXISTS">
+        <service-error-code>24777</service-error-code>
+        <message>User Id Exists</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-DISPATCH-TYPE-NOT-SET">
+        <service-error-code>24778</service-error-code>
+        <message>Web Dispatch not Enabled for subscriber</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-USER-ID-NOT-EXISTS">
+        <service-error-code>24779</service-error-code>
+        <message>User Id does not exist for the corporation</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAX-SG-PATCH-MDN-PER-GROUP-LIMIT-REACHED">
+        <service-error-code>24780</service-error-code>
+        <message>Max SG Patch MDN per group limit reached</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SG-AND-SG-PATCH-MDN-CANNOT-BE-PART-OF-SAME-GROUP">
+        <service-error-code>24781</service-error-code>
+        <message>SG and SG Patch MDN can not be part of same group</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-AMBIENT-LISTENING-DISABLED-FOR-AUTHORIZED-MDN">
+        <service-error-code>24782</service-error-code>
+        <message>Ambient Listening bit is disabled for Authorized User</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-DISCRETE-LISTENING-DISABLED-FOR-AUTHORIZED-MDN">
+        <service-error-code>24783</service-error-code>
+        <message>Discrete Listening bit is disabled for Authorized User</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-USER-CHECK-DISABLED-FOR-AUTHORIZED-MDN">
+        <service-error-code>24784</service-error-code>
+        <message>User Check bit is disabled for Authorized User</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-USER-DISABLED-FOR-AUTHORIZED-MDN">
+        <service-error-code>24785</service-error-code>
+        <message>User enable/disable bit is disabled for Authorized User</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-AMBIENT-LISTENING-FOR-TARGET-MDN">
+        <service-error-code>24786</service-error-code>
+        <message>Ambient Listening bit is disabled for Target User</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-USER-CHECK-DISABLED-FOR-TARGET-MDN">
+        <service-error-code>24787</service-error-code>
+        <message>User Check bit is disabled for Target User</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-AUTH-MDN-DOES-NOT-HAVE-TARGET-MDN-AS-CONTACT">
+        <service-error-code>24788</service-error-code>
+        <message>Authorized User does not have Target Users as contacts</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-TARGET-MDN-DOES-NOT-HAVE-AUTH-MDN-AS-CONTACT">
+        <service-error-code>24789</service-error-code>
+        <message>Target User does not have Authorized User as contact</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SYSTEM-LEVEL-AMBIENT-LISTENING-FEATURE-DISABLED">
+        <service-error-code>24790</service-error-code>
+        <message>System Level Ambient Listening is disabled</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SYSTEM-LEVEL-DISCRETE-LISTENING-FEATURE-DISABLED">
+        <service-error-code>24791</service-error-code>
+        <message>System Level Discrete Listening is disabled</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SYSTEM-LEVEL-USER-CHECK-FEATURE-DISABLED">
+        <service-error-code>24792</service-error-code>
+        <message>System Level User Check is disabled</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SYSTEM-LEVEL-USER-SERVICE-FEATURE-DISABLED">
+        <service-error-code>24793</service-error-code>
+        <message>System Level User Service Control is disabled</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SYSTEM-LEVEL-EMERGENCY_FEATURE_DISABLED">
+        <service-error-code>24794</service-error-code>
+        <message>System Level Emergency Feature is disabled</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-EMERGENCY-FEATURE-BIT-DISABLED">
+        <service-error-code>24795</service-error-code>
+        <message>Emergency feature bit is disabled for Subscriber</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-DESTINATION-NOT-BELONGS-TO-SUBS-CONTACT-LIST">
+        <service-error-code>24796</service-error-code>
+        <message>Provided Destinations does not belongs to Subscriber's Contact List</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-BROADCAST-GROUP-NOT-ALLOWED-AS-DESTINATIONS">
+        <service-error-code>24797</service-error-code>
+        <message>Broadcast group not allowed as Destinations</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SUBS-DOES-NOT-EXISTS-IN-PROVIDED-DESTINATION-GROUP">
+        <service-error-code>24798</service-error-code>
+        <message>Subscriber does not exists in provided Destination(Groups)</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-REMOTE-EMERGENCY-DISABLED-FOR-TARGET-MDN">
+        <service-error-code>24799</service-error-code>
+        <message>Remote Emergency Permission bit is disabled for Target User</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-REMOTE-EMERGENCY-DISABLED-FOR-AUTHORIZED-MDN">
+        <service-error-code>24800</service-error-code>
+        <message>Remote Emergency Permission bit is disabled for Authorized User</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SYSTEM-LEVEL-PRIMARY-DESTINATION-IS-EMPTY">
+        <service-error-code>24801</service-error-code>
+        <message>Primary Destination is Empty</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INVALID_VALIDATION_RULE">
+        <service-error-code>26101</service-error-code>
+        <message>Internal Server Configuration failed</message>
+    </error-config>
+    <!--<error-config error-code="KNEC-WPT-WS-INTERNAL_SERVER_ERROR">
+        <service-error-code>26001</service-error-code>
+        <message>Internal Server Error</message>
+    </error-config>-->
+    <error-config error-code="KNEC-WPT-WS-REQUEST-TIMED-OUT">
+        <service-error-code>26003</service-error-code>
+        <message>Request Time out</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INVALID_ID_PROFILE">
+        <service-error-code>24690</service-error-code>
+        <message>Invalid ID profile</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INCONTEXRT-ID-DOESNOT-BELONG-TO-CORP-ERROR">
+        <service-error-code>26803</service-error-code>
+        <message>inContextId is not belong to the corporate.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-BILLING-NUMBER-DOESNOT-EXISTS">
+        <service-error-code>26806</service-error-code>
+        <message>Invalid Billing Number</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-DOCUMENT-UPTO-DATE-ERROR">
+        <service-error-code>26807</service-error-code>
+        <message>No modification since last retrieval</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-LICENSE-PROFILE-DOESNOT-EXISTS-FOR-CORP">
+        <service-error-code>26808</service-error-code>
+        <message>No license Profile found for the corp admin.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-LICENSE-PROFILE-DOESNOT-EXISTS-FOR-SUBS-PROFILE">
+        <service-error-code>26809</service-error-code>
+        <message>No license Subscriber found for the billing profile</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-BILLING-PROFILE-DOESNOT-EXISTS">
+        <service-error-code>26810</service-error-code>
+        <message>Billing profile is not part of Corporation</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-UNMARK-LIST-COUNT-LIMIT-EXCEEDED">
+        <service-error-code>26811</service-error-code>
+        <message>unmarklist in the request exceeds the maximum mdns allowed per request.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MARK-LIST-COUNT-LIMIT-EXCEEDED">
+        <service-error-code>26812</service-error-code>
+        <message>marklist in the request exceeds the maximum mdns allowed per request.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-NO-SUBS-PROFILE-EXIST-FOR-CORP-ADMIN">
+        <service-error-code>26699</service-error-code>
+        <message>No Subscriber Profile found for the corp admin.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INCONTEXT-ID-NOT-BELONG-TO-CORPORATE">
+        <service-error-code>26696</service-error-code>
+        <message>inContextId is not belong to the corporate.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INCONTEXT_ID_NOT_IN_CORP">
+        <service-error-code>26512</service-error-code>
+        <message>inContextId is not belong to the corporate.</message>
+    </error-config>
+    <!--<error-config error-code="KNEC-WPT-WS-INVALID_REQUEST_DATA">
+        <service-error-code>26502</service-error-code>
+        <message>Invalid Request Data.</message>
+    </error-config>-->
+    <error-config error-code="KNEC-WPT-WS-PSEUDO-NUMBER-NOT-AVAILABLE">
+        <service-error-code>26813</service-error-code>
+        <message>Pseudo number not available.</message>
+    </error-config>
+	<error-config error-code="KNEC-WPT-WS-SWITCH-NOT-ALLOWED">
+        <service-error-code>24802</service-error-code>
+        <message>Switching not allowed</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-VENDOR-ID-MISMATCH">
+        <service-error-code>24803</service-error-code>
+        <message>VendorID Mismatch</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SUBSCRIBER-IS-NOT-USER-LICENSE-TYPE">
+        <service-error-code>24804</service-error-code>
+        <message>Subscriber is not User License Standard</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-ALIAS-MDN-EXISTS">
+        <service-error-code>24805</service-error-code>
+        <message>Alias MDN Exists</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SUBSCRIBER-IS-USER-LICENSE-TYPE">
+        <service-error-code>24806</service-error-code>
+        <message>Subscriber is User License Standard</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-ALIAS-MDN-DOES-NOT-EXISTS">
+        <service-error-code>24807</service-error-code>
+        <message>Alias MDN not Exists</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-USER-ID-DOES-NOT-EXISTS">
+        <service-error-code>24808</service-error-code>
+        <message>UserId not Exists</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INVALID-CLIENT-PASSWORD">
+        <service-error-code>24809</service-error-code>
+        <message>Invalid Client Password</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-EMERGENCY-DESTINATION-MAPPING-EXISTS-FOR-CONTACT">
+        <service-error-code>24810</service-error-code>
+        <message>Removed MDN's exists as Emergency Destinations</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-EMERGENCY-DESTINATION-MAPPING-EXISTS-FOR-GROUP">
+        <service-error-code>24811</service-error-code>
+        <message>Group exists as Emergency Destinations</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-ADDITIONAL-TALK-GROUP-NOT-EXISTS">
+        <service-error-code>24813</service-error-code>
+        <message>Additional Talk Group Not Exists</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-ADDITIONAL-TALK-GROUP-EXITS">
+        <service-error-code>24814</service-error-code>
+        <message>Additional Talk Group Mapping Exists for GroupId</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAX-ZONE-REACHED">
+        <service-error-code>24815</service-error-code>
+        <message>System Level Max Zone Limit Reached</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAX-CHANNEL-REACHED">
+        <service-error-code>24816</service-error-code>
+        <message>System Level Max Channel Limit Reached</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SAME-ZONE-CHANNEL-CAN-NOT-BE-USED-TWICE">
+        <service-error-code>24817</service-error-code>
+        <message>Zone and Channel already assigned</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-DEST-TYPE-NOT-ALLOWED">
+        <service-error-code>24818</service-error-code>
+        <message>Destination Type not allowed</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-EMERG-INIT-PERMISSION-ENABLED">
+        <service-error-code>24819</service-error-code>
+        <message>Emergency Initiate Permission should not be enabled for Dispatcher</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-LOCWATCHER_NOT_ALLOWED_LARGE_GROUP">
+        <service-error-code>24820</service-error-code>
+        <message>Location Watcher not allowed in large group</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAX_LARGE_GROUP_PER_CORP_EXCEEDED">
+        <service-error-code>24821</service-error-code>
+        <message>Max allowed large group in the corporate exceeded</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAX_LARGE_BCGROUP_PER_CORP_EXCEEDED">
+        <service-error-code>24822</service-error-code>
+        <message>Max allowed large broadcast group in the corporate exceeded</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAX_LARGE_GROUP_PER_SYSTEM_EXCEEDED">
+        <service-error-code>24823</service-error-code>
+        <message>Max allowed large group in the system exceeded</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-ADDITIONAL-TALK-GROUP-NOT-ALLOWED-FOR-NON-BROADCASTER">
+        <service-error-code>24824</service-error-code>
+        <message>Additional Talk Group Not Allowed for Non-Broadcaster</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-COMMAND-PACKAGE-ASSIGNED">
+        <service-error-code>24825</service-error-code>
+        <message>Command package is assigned to Subscriber, thus Switching not allowed</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SCAN-LIST-EXISTS">
+        <service-error-code>24826</service-error-code>
+        <message>Scan list exists for the subscriber</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-GROUP-EXISTS">
+        <service-error-code>24827</service-error-code>
+        <message>Group exists for the subscriber</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INVALID-ZONE-FOR-LEGACY-SUBS">
+        <service-error-code>24828</service-error-code>
+        <message>Zone Not allowed</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAX-STATUS-MSG-PER-OSM-LIST-DB-EXCEEDED">
+        <service-error-code>24829</service-error-code>
+        <message>OSM list exceeded creation limit</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAX-OSM-SHORT-TEXT-LENGTH-EXCEEDED">
+        <service-error-code>24830</service-error-code>
+        <message>OSM short text length exceeded</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAX-OSM-MSG-LENGTH-EXCEEDED">
+        <service-error-code>24831</service-error-code>
+        <message>OSM msg length exceeded</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-OSM-LIST-DEFAULT-LIMIT">
+        <service-error-code>24832</service-error-code>
+        <message>Default OSM list already present for corp</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-UNIQUE-OSM-INFO-LIST">
+        <service-error-code>24833</service-error-code>
+        <message>OSM Message ID or Message Short Text or Message Order ID exists in DB</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-OSM-LIST-NAME-EXISTS">
+        <service-error-code>24834</service-error-code>
+        <message>OSM list name already exists</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-OSM-LIST-ID-NOT-EXISTS">
+        <service-error-code>24835</service-error-code>
+        <message>OSM list id doesn't exists for corp</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-OSM-AUTHORIZE-FB-DISABLED">
+        <service-error-code>24836</service-error-code>
+        <message>OSM authorize FB disabled</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MC-VIDEO-RX-BIT-DISABLED-FOR-AUTHORIZED-MDN">
+        <service-error-code>24837</service-error-code>
+        <message>MC Video Tx Permission bit is disabled for Authorized User</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MC-VIDEO-UNCONFIRMED-PULL-BIT-DISABLED-FOR-AUTHORIZED-MDN">
+        <service-error-code>24838</service-error-code>
+        <message>MC Video UnConfirmed Pull Permission bit is disabled for Authorized User</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MC-VIDEO-UNCONFIRMED-PULL-AND-RX-BIT-DISABLED-FOR-AUTHORIZED-MDN">
+        <service-error-code>24839</service-error-code>
+        <message>MC Video Tx and UnConfirmed Pull Permission bit is disabled for Authorized User</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MC-VIDEO-TX-DISABLED-FOR-TARGET-MDN">
+        <service-error-code>24840</service-error-code>
+        <message>MC Video Rx Permission bit is disabled for Target User</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SYSTEM-LEVEL-MC-VIDEO-UNCONFIRMED-PULL-DISABLED">
+        <service-error-code>24841</service-error-code>
+        <message>System Level MC Video UnConfirmed Pull is Disabled</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SYSTEM-LEVEL-BULK-REQUEST-LIMIT-REACHED">
+        <service-error-code>24842</service-error-code>
+        <message>System Level Bulk Request Limit Reached</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-UNIQUE_OSM_INFO">
+        <service-error-code>24843</service-error-code>
+        <message>Duplicate OSM Message ID or Message Short Text or Message Order ID in request</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MCS-IDS-ALREADY-EXISTS">
+        <service-error-code>24844</service-error-code>
+        <message>MCD Id(s) already exists.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MCS-IDS-INVALID">
+        <service-error-code>26531</service-error-code>
+        <message>Invalid MCS Id(s).</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MCXIDS-NOT-ALLOWED-FOR-KODIAK-CLIENTS">
+        <service-error-code>24845</service-error-code>
+    	<message>MCX Id(s) are not allowed.</message>
+	</error-config>
+    <error-config error-code="KNEC-WPT-WS-MAX-UP-EXCEEDED">
+        <service-error-code>24846</service-error-code>
+        <message>User profile exceeded limit</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-UP-AUTO-ASSIGN-DISABLED">
+        <service-error-code>24847</service-error-code>
+        <message>Sublist auto assign is not disabled</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-UNIQUE-UP-NAME">
+        <service-error-code>24848</service-error-code>
+        <message>User profile name exists</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-GROUP-NOT-EXIST-CORP">
+        <service-error-code>24849</service-error-code>
+        <message>Group doesn't exist in corp</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-UP-NOT-EXIST-DB">
+        <service-error-code>24850</service-error-code>
+        <message>User profile doesn't exist in system</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAX_UP_PER_SUBS_EXCEEDED">
+        <service-error-code>24851</service-error-code>
+        <message>Max subscriber allowed for assign exceeded</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-UPM_BIT_DISABLED">
+        <service-error-code>24852</service-error-code>
+        <message>UPM bit is disabled</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-UPM_NOT_EXISTS_IN_CORP">
+        <service-error-code>24853</service-error-code>
+        <message>UPM id doesn't exits in corp</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-REQUEST-ACCEPTED">
+        <service-error-code>202</service-error-code>
+        <message>Request Accepted</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-UP_ASYNC_JOB_EXISTS">
+        <service-error-code>24854</service-error-code>
+        <message>Operation failed,Async job exists</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-UPM_ASSIGNED_TO_SUBS">
+        <service-error-code>24855</service-error-code>
+        <message>UPM assigned to subscribers.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-UPDATE-USERID-NOT-ALLOWED">
+        <service-error-code>24856</service-error-code>
+        <message>OnBoardingMail is not required</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-GROUP-ACROSS-ZONES-NOT-ALLOWED">
+        <service-error-code>24857</service-error-code>
+        <message>Group across zone not allowed</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-ZONE_CHANNLE_ALREADY_ASSIGNED_TO_MDN">
+        <service-error-code>24858</service-error-code>
+        <message>Zone and channel already assigned to mdn</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-USER_PROFILE_IS_ALREADY_ASSIGNED">
+        <service-error-code>24859</service-error-code>
+        <message>User Profile is already assigned</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SUBSCRIBER_IS_NOT_MCPTT_COMLIANCE">
+        <service-error-code>24860</service-error-code>
+        <message>Subscriber is not MCPTT compliance</message>
+    </error-config>
+      <error-config error-code="KNEC-WPT-VLG-SUBLIST_OPERATION_IS_NOT_SUPPORTED">
+        <service-error-code>24861</service-error-code>
+        <message>Sublist addition or removal is not supported for very large group</message>
+    </error-config>
+     <error-config error-code="KNEC-WPT-VLG_GROUP_MEMBER_COUNT_EXCEED">
+        <service-error-code>24862</service-error-code>
+        <message>very large group member count exceed</message>
+    </error-config>
+     <error-config error-code="KNEC-WPT-VLG_GROUP_MEMBER_MUST_BE_SG_OR_SGPATCH_MDN">
+        <service-error-code>24863</service-error-code>
+        <message>very large group member must be sg or sgpatch mdn</message>
+    </error-config>
+     <error-config error-code="KNEC-WPT-VLG_GROUP_MEMBER_INVALID_REQUEST">
+        <service-error-code>24864</service-error-code>
+        <message>Invalid request for very large group modify</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-VLG_IS_NOT_SUPPORTED">
+        <service-error-code>24865</service-error-code>
+        <message>very large group is not supported</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MC-DEVICE-DISABLED">
+        <service-error-code>24866</service-error-code>
+        <message>MC Device is disabled</message>
+    </error-config>
+<error-config error-code="KNEC-WPT-VLG_GROUP_TYPE_NOT_SUPPORTED">
+        <service-error-code>24867</service-error-code>
+        <message>Group Type is not supported</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-MCX_CRI_FLAG_DISABLED">
+        <service-error-code>24868</service-error-code>
+        <message>Non CRI Member's cannot be added</message>
+    </error-config>
+     <error-config error-code="KNEC-WPT-EPC_MCX_CRILOC_FLAG_DISABLED">
+        <service-error-code>24869</service-error-code>
+        <message>Mcx Cri Loc Flag is Disabled</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-MAX_GROUP_PROFILE_SIZE_EXCEED">
+        <service-error-code>24870</service-error-code>
+        <message>Max allowed group profile in the corporate exceeded</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-MAX_GROUP_PROFILE_DATA_MODIIFICATION_NOT_ALLOWED">
+        <service-error-code>24871</service-error-code>
+        <message>Group properties are not allowed to be modified</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-GROUPS_EXIST_FOR_PROFILE">
+        <service-error-code>24872</service-error-code>
+        <message>Groups exists for the profile</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-GROUP_NOT_ASSOCIATED_PROFILE">
+        <service-error-code>24873</service-error-code>
+        <message>Group not associated with the profile</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-GROUP_PROFILE_FEATURE_NOT_ALLOWED">
+        <service-error-code>24874</service-error-code>
+        <message>Group profile management feature not allowed</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-GROUP_PROFILE_ALREADY_EXIST">
+        <service-error-code>24875</service-error-code>
+        <message>Group profile exists</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-GROUP_PROFILE_DOES_NOT_EXIST">
+        <service-error-code>24876</service-error-code>
+        <message>Group profile not exist</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-GROUP_SHARING_FEATURE_NOT_ALLOWED">
+        <service-error-code>24877</service-error-code>
+        <message>Group Sharing feature is not allowed</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-GROUP_SHARING_NONMCX_NOT_ALLOWED">
+        <service-error-code>24878</service-error-code>
+        <message>Groups Sharing allowed only for MCX Group</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-GROUPS_NOT_ALLOWED_TOBE_SHARED">
+        <service-error-code>24879</service-error-code>
+        <message>Groups are not allowed to be shared with corporates</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-GROUP_MEMBER_PROPERTY_NOT_ALLOWED">
+        <service-error-code>24880</service-error-code>
+        <message>Group member property are not allowed</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-GROUP_SHARED_FLAG_MODIFY_NOT_ALLOWED">
+        <service-error-code>24881</service-error-code>
+        <message>Shared corp member exist, can not un-share</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-GROUP_SHARED_SUBLIST_SHARED_CORP_NOT_ALLOWED">
+        <service-error-code>24882</service-error-code>
+        <message>No sublist allowed for shared corporation</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS_CORP_GROUP_ID_NOT_EXISTS">
+        <service-error-code>24883</service-error-code>
+        <message>Group id non exiting in corporate</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-ALIAS_MDN_DOES_NOT_BELONGS_TOSUBSMDN">
+        <service-error-code>24884</service-error-code>
+        <message>Alias MDN does not belongs to same subscriber MDN</message>
+    </error-config>
+
+    <error-config error-code="KNEC-WPT-EXTERNAL_CONTACT_NOT_ALLOWED_FOR_SHARED_CORP">
+        <service-error-code>24885</service-error-code>
+        <message>Shared corp cannot add external contact(s) to the group</message>
+    </error-config>
+
+    <error-config error-code="KNEC-WPT-TRANSACTION_ID_DOES_NOT_BELONGS_TO_CORP">
+        <service-error-code>24886</service-error-code>
+        <message>Transaction id(s) does not belongs to corporation</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAXIMUM_DISPATCHER_EXCEEDED_FOR_MCXGROUP">
+        <service-error-code>24887</service-error-code>
+        <message>Maximum Dispatcher Exceeded for MCX Group.</message>
+    </error-config>
+<error-config error-code="KNEC-WPT-WS-MCX_GROUP_NOT_OWNED_CONTEXT">
+        <service-error-code>24888</service-error-code>
+        <message>MCX group does not belong to inContextId</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-USERPROFILE_NOT_OWNED_CONTEXT">
+        <service-error-code>24889</service-error-code>
+        <message>User Profile not belong to inContextId</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INVALID_OWNER_CONTEXT">
+        <service-error-code>24890</service-error-code>
+        <message>Owner inContextId is not belong to the corporate</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-NON_FIRSTNET_FAN">
+        <service-error-code>24891</service-error-code>
+        <message>InContextId not allowed</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SUBS_NOT_OWNED_USERPROFILE">
+        <service-error-code>24892</service-error-code>
+        <message>Subscriber FAN does not belongs to user profile owner fan list</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-ASSIGNED_MDN_EXISTS_FOR_REMOVED_FAN">
+        <service-error-code>24893</service-error-code>
+        <message>Cannot remove owner,Mdn still assigned</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-USERPROFILE_NOT_BELONGING_TO_CONTEXT">
+        <service-error-code>24894</service-error-code>
+        <message>UserProfile doesn't belong to FAN</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-LAST_USERPROFILE_OWNER">
+        <service-error-code>24895</service-error-code>
+        <message>Last user profile owner cannot be removed</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MDN_NOT_EXISTS_IN_CONTEXT">
+        <service-error-code>24896</service-error-code>
+        <message>MDN doesn't belong to FAN</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-USER_PROFILE_DOESNT_BELONG_TO_MDN">
+        <service-error-code>24897</service-error-code>
+        <message>UserProfile doesn't belong to MDN</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INCONTEXT_AS_OWNER">
+        <service-error-code>24898</service-error-code>
+        <message>Request incontext is not owner</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-NON_EXISTING_OWNER_CONTEXT_MDN">
+        <service-error-code>24899</service-error-code>
+        <message>Mdn does not belong to owner incontext</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-GROUP_MDN_EXISTS_FOR_REMOVED_OWNER">
+        <service-error-code>24900</service-error-code>
+        <message>Owner cannot be removed,Mdn of owner still assgined to group</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-LAST_GROUP_OWNER">
+        <service-error-code>24901</service-error-code>
+        <message>Last group owner cannot be removed</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-GROUP_ASSIGNED_TO_UPM_FOR_REMOVED_OWNER">
+        <service-error-code>24902</service-error-code>
+        <message>Owner cannot be removed,group still assign to upm with same owner</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-LAST_MEMBER_SUBLIST_UPM_MAP_CHECK">
+        <service-error-code>24903</service-error-code>
+        <message>Last subscriber cannot be removed,Until subslist is removed from user profiles</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SHARED_CORPORATE_OSM_NOT_ALLOWED">
+        <service-error-code>24904</service-error-code>
+        <message>Shared corporation is not allowed to set osm list id</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-USER_PROFILE_SHARING_DISABLED">
+        <service-error-code>24905</service-error-code>
+        <message>User profile sharing flag is disabled</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-USER_PROFILE_SHARING_VALID_TRUSTMATRIX">
+        <service-error-code>24906</service-error-code>
+        <message>User profile shared corpid is not valid</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-USER_PROFILE_SHARING_CORP_NOT_ALLOWED">
+        <service-error-code>24907</service-error-code>
+        <message>User profile shared corpid is not allowed</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-USER_PROFILE_SHARING_CORP_ID_NOT_VALID">
+        <service-error-code>24908</service-error-code>
+        <message>Invalid corpid is requested</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-PRECONFIG-GROUP-FEATURE-IS-NOT-ALLOWED">
+        <service-error-code>24910</service-error-code>
+        <message>preconfig group feature is not allowed</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAX-PRE-CONFIG-GROUPS-REACHED">
+        <service-error-code>24911</service-error-code>
+        <message>max preConfig groups reached</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-PRECONFIG-GROUP-IS-NOT-ALLOWED-FOR-USERPROFILE">
+        <service-error-code>24912</service-error-code>
+        <message>Preconfig group is not allowed for userprofile</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-UPDATE-PRECONFIG-GROUP-PARAM-IS-NOT-ALLOWED">
+        <service-error-code>24913</service-error-code>
+        <message>Preconfig flag is not allowed to update</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-UPDATE-PRECONFIG-GROUP-MEMBER-IS-NOT-ALLOWED">
+        <service-error-code>24914</service-error-code>
+        <message>Members are not allowed in modify pre config group</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-UGW_CONF_NOT_EXISTS">
+        <service-error-code>24915</service-error-code>
+        <message>Ugw config is unavailable.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-USER_PROFILE_SHARING_CORP_ONLY_SUBSCRPTION_MDN">
+        <service-error-code>24916</service-error-code>
+        <message>Assigment of shared UPM not allowed for corporate only subscription mdn</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-USER_PROFILE_SHARING_UNASSIGN_NOT_ALLOWED">
+        <service-error-code>24917</service-error-code>
+        <message>Unassign mdn not allowed of the user profile,invalid corporate</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-USER_PROFILE_SHARING_ASSIGN_NOT_ALLOWED">
+        <service-error-code>24918</service-error-code>
+        <message>Assign mdn not allowed of the user profile,invalid corporate</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-USER_PROFILE_DELETE_NOT_ALLOWED_FOR_SHARED_CORP">
+        <service-error-code>24919</service-error-code>
+        <message>Delete Userprofile is not allowed for shared corporate</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS_COMMON_CONTACT_LIST_SUPPORT_FLAG_DISABLED">
+        <service-error-code>24920</service-error-code>
+        <message>Common contact list flag is disabled</message>
+    </error-config>
+        <error-config error-code="KNEC-WPT-WS_COMMON_CONTACT_LIST_LIMIT_EXCEEDED">
+            <service-error-code>24921</service-error-code>
+            <message>Limit exceeded for common contact list size</message>
+        </error-config>
+    <error-config error-code="KNEC-WPT-WS_AUTO_PAIRING_ENABLED">
+            <service-error-code>24922</service-error-code>
+            <message>Auto pairing is enabled in request</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-USER-PROFILE-MODIFY-NOT-ALLOWED-FOR-SHARED">
+        <service-error-code>24923</service-error-code>
+        <message>UserProfile modification is not allowed for Shared Corporate</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-COMMON_CONTACT_LIST_LIMIT_PER_SUB_EXCEEDED">
+        <service-error-code>24924</service-error-code>
+        <message>Limit exceeded for common contact list per subscriber</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-UNASSIGN_MDN_NOT_ASSGNED_TO_SUBLIST">
+        <service-error-code>24925</service-error-code>
+        <message>UnAssiged mdn not assigned to the sublist</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-COMMON-CONTACT_LIST-NOT-ALLOWED-FOR-CREATE-MODIFY-USERPROFILE-OR_GROUP">
+        <service-error-code>24926</service-error-code>
+        <message>Operation not allowed for Common Contact List</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-UGWINTEROP_CHANGE_SHARED_CORP_NOT_ALLOWED">
+        <service-error-code>24927</service-error-code>
+        <message>ugwInterop flag is not allowed to be updated from shared corp</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAIL_SENDING_NOT_ALLOWED">
+        <service-error-code>24928</service-error-code>
+        <message>Sending email not allowed</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-USER-MUST-BE-CRI-TO-BLOCK-THE-EMAIL">
+        <service-error-code>24929</service-error-code>
+        <message>User Must be CRI to block the verification email</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SYSTEM-LEVEL-RECORDING-FLAG-DISABLED">
+        <service-error-code>24930</service-error-code>
+        <message>System Level PTT/Data/Video Recording Feature is disabled</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAILTYPE_MISS_IN_REQ_FOR_CRI">
+        <service-error-code>24931</service-error-code>
+        <message>Please send MailType in the Request for Subscriber Type CRI</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SYSTEM-LEVEL-CORPORATE-FS-nservice-error-code.xml-FLAG-DISABLED">
+        <service-error-code>24932</service-error-code>
+        <message>System Level PTT/Data/Video Recording Feature is disabled</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-PARAM-LIST-EXCEEDED">
+        <service-error-code>24933</service-error-code>
+        <message>Recieved Group properties exceeds the configured limit</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-CONFIGURATIONS-NOT-VALID-FOR-RECORDING">
+        <service-error-code>24934</service-error-code>
+        <message>Configurations are missing or are not valid for Recording</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-ALL_CORP_NOT_LARGE_GROUP_ENABLED">
+        <service-error-code>24935</service-error-code>
+        <message>All corporates are not large group enabled</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SYSTEM-LEVEL-SELF-DND-PRIVILEGE-FLAG-DISABLED">
+        <service-error-code>24936</service-error-code>
+        <message>Corp\System level self DnD feature flag is disabled</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-EXTERNAL-GROUP-CONTACT-DESTINATION-NOT-ALLOWED">
+        <service-error-code>24937</service-error-code>
+        <message>External member or Shared Group are not allowed as destination</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SOURCE-AND-TARGET-NOT-PART-OF-SAME-CORP-ERROR">
+        <service-error-code>24938</service-error-code>
+        <message>Source and Target Subscriber is not part of same Corporation</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SOURCE-AND-TARGET-NOT-HAVE-OF-SAME-TIER-PACKAGE-ERROR">
+        <service-error-code>24939</service-error-code>
+        <message>Source and Target does not have same tier package</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SOURCE-AND-TARGET-HAVE-NOT-COMPATIBLE-CLIENT-TYPE-ERROR">
+        <service-error-code>24940</service-error-code>
+        <message>Source and Target are not compatible client type</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-CAT-ACCESS-CONTROL-FEATURE-NOT-ENABLED">
+        <service-error-code>24941</service-error-code>
+        <message>Cat acess control feature is not enabled</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-CAT-ACCESS-PER-VALUE-TS-IS-NOT-VALID">
+        <service-error-code>24942</service-error-code>
+        <message>Access permission update time is not valid</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SYSTEM-LEVEL-LARGE-AGENCY-DISPATCH-FLAG-DISABLED">
+        <service-error-code>24943</service-error-code>
+        <message>Corp/System level largeAgencyDispatch flag is disabled</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MORE-THAN-MAX-ALLOWED-CORP-GROUP">
+        <service-error-code>24944</service-error-code>
+        <message>The dispatcher can have only 100 groups. Please delete the remaining groups for you to disable the large agency dispatch functionality</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SUBSCRIBER-NOT-A-DISPATCH-CLIENT">
+        <service-error-code>24945</service-error-code>
+        <message>Subscriber is not a Dispatch Client</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MAX-BROADCAST-GROUPS-PER-MEM-REACHED">
+        <service-error-code>24946</service-error-code>
+        <message>Max broadcast groups per subscriber limit exceeded</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-AUTHORIZED_LARGE_TG_DISABLED">
+        <service-error-code>24947</service-error-code>
+        <message>Unauthorized to convert the large group.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-EMERGCONFIGTIMER_NOT_IN_RANGE">
+        <service-error-code>24948</service-error-code>
+        <message>Input value for emergConfigTimer is not in range</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-EMERGCONFIGTIMER_FEATURE_DISABLED">
+        <service-error-code>24949</service-error-code>
+        <message>System or Corporate level EMERGENCY_CONF_TIMER_FEATURE flag is disabled</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-IDM-MULTIPLE-REQUESTS-ERROR">
+        <service-error-code>24950</service-error-code>
+        <message>Server is currently busy. Please try again later</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-MULTIPLE_PARENTS_NODES_NOT_ALLOWED">
+        <service-error-code>24950</service-error-code>
+        <message>A child node cannot have multiple parent nodes</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-HIERARCHY_DEPTH_EXCEEDED">
+        <service-error-code>24951</service-error-code>
+        <message>Max depth for a hierarchy exceeded</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-HIERARCHY_LENGTH_EXCEEDED">
+        <service-error-code>24952</service-error-code>
+        <message>Max length for a hierarchy exceeded</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-DUPLICATE_EXT_IDS">
+        <service-error-code>24953</service-error-code>
+        <message>Duplicate extIds send in the request</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-HIERARCHY_ID_NOT_BELONGS_TO_THE_CORPORATION">
+        <service-error-code>24954</service-error-code>
+        <message>The provided hierarchy ID does not belong to the corporation.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-HIERARCHY_HAS_ASSOCIATED_SUBSCRIBERS">
+        <service-error-code>24955</service-error-code>
+        <message>The hierarchy ID cannot be deleted as it has associated subscribers.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-HIERARCHY_HAS_ASSOCIATED_GROUPS">
+        <service-error-code>24956</service-error-code>
+        <message>The hierarchy ID cannot be deleted as it has associated groups.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-IDNAME-ALREADY-EXISTS">
+        <service-error-code>24957</service-error-code>
+        <message>Provided Hierarchy Name already exists in the Corporation</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-INVALID-GEOCODES">
+        <service-error-code>24958</service-error-code>
+        <message>Invalid Geocode. Geocode is not configured in the system</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-INVALID-HIERARCHYID-CORPID-MAP">
+        <service-error-code>24959</service-error-code>
+        <message>CorpId-HierarchyId mapping is not present</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-GEOCODE_NOT_CONFIGURED_IN_THE_SYSTEM">
+        <service-error-code>24960</service-error-code>
+        <message>provided Geocode(s) not present in the system</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-HIERARCHY_EXISTS_IN_THE_CORPORATE">
+        <service-error-code>24961</service-error-code>
+        <message>Hierarchy exists in the corporation</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-MODIFIED_LIST_SHOULD_NOT_BE_EMPTY">
+        <service-error-code>24962</service-error-code>
+        <message>Modify list should not be null or empty</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-AUTHZ_ACCESS_ERROR">
+        <service-error-code>24963</service-error-code>
+        <message>Access denied.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-DUPLICATES_TXNID_TXNIDLIST">
+        <service-error-code>24964</service-error-code>
+        <message>PTT Template is already assigned to corp/Hierarchy</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-DUPLICATE-TRANSACTION-ID">
+        <service-error-code>24965</service-error-code>
+        <message>Duplicate Transaction ID</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-TEMPORAL-PLATFORM-NOT-AVAILABLE">
+        <service-error-code>24966</service-error-code>
+        <message>Hierarchy async APIs require the Temporal platform to be available. Please ensure Temporal is enabled and running.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-GROUP-DELETETION-IS-NOT-ALLOWED-FROM-SHARED-CORPORATE">
+        <service-error-code>24967</service-error-code>
+        <message>Group deletion is not allowed from the shared corporate</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-PARENT-CHILD-HIERARCHY-NOT-SAME">
+        <service-error-code>24968</service-error-code>
+        <message>Hierarchy cannot be assigned as its own parent. Select a different parent.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SOURCE_HIERARCHY_ID_NOT_BELONGS_TO_THE_CORPORATION">
+        <service-error-code>24968</service-error-code>
+        <message>Source hierarchy id not belongs to the corporation</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-TARGET_HIERARCHY_ID_NOT_BELONGS_TO_THE_CORPORATION">
+        <service-error-code>24969</service-error-code>
+        <message>Target hierarchy id not belongs to the corporation</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-TRUST_MATRIX_ENTRY_NOT_FOUND">
+        <service-error-code>24970</service-error-code>
+        <message>Trust matrix entry not found for specified corp pair</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-CANNOT_DELETE_TRUST_MATRIX">
+        <service-error-code>24971</service-error-code>
+        <message>Cannot delete the trust matrix , active shared groups are exist</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-CANNOT_MODIFY_ROOT_HIERARCHY">
+        <service-error-code>24972</service-error-code>
+        <message>Root hierarchy cannot be modified.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-GROUPS_NOT_ALLOWED_TOBE_SHARED_WITH_HIERARCHY">
+        <service-error-code>24961</service-error-code>
+        <message>Groups are not allowed to be shared with hierarchy(s)</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-OSM-GROUP-ASSOCIATED-WITH-PROFILE">
+        <service-error-code>24973</service-error-code>
+        <message>Groups cannot be added or removed because they are associated with a profile.</message>
+    </error-config>
+    <error-config error-code="KNEC-WPT-WS-SUBSCRIBER_ASSOCIATE_WITH_GEOCODE">
+        <service-error-code>24974</service-error-code>
+        <message>Unable to remove the geocode because it is associated with existing subscribers.</message>
+    </error-config>
+</error-mapping-configuration>

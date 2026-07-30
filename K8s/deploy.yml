@@ -1,0 +1,152 @@
+#
+# Copyright Motorola Solutions, Inc. and/or Kodiak Networks, Inc.                                 
+# All Rights Reserved                                                                             
+# Motorola Solutions Confidential Restricted                                                      
+#
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: <app-name>-deployment
+    namespace: <CommonNamespace>
+    labels:
+      app: <app-name>
+      component: <component>
+      environment: <env>
+      version: <src_branch_name>
+    annotations:
+      owner: <owner>
+      repo: <repo-name>
+      k8buildartifactver: <k8buildartifactver>
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: <app-name>
+      component: <component>
+      environment: <env>
+      version: <src_branch_name>
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
+  template:
+    metadata:
+      name: <app-name>
+      labels:
+        app: <app-name>
+        component: <component>
+        environment: <env>
+        version: <src_branch_name>
+      annotations:
+        owner: <owner>
+        repo: <repo-name>
+        k8buildartifactver: <k8buildartifactver>
+    spec:
+      #shareProcessNamespace: true
+      securityContext:  
+        fsGroup: 65000
+        runAsUser: 65000
+        runAsGroup: 65000
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: app
+                operator: In
+                values:
+                - <app-name>
+            topologyKey: kubernetes.io/hostname
+      imagePullSecrets:
+        - name: <repo-secret>
+      volumes:
+        - name: dump
+          emptyDir: {}
+        - name: consul-dependency
+          configMap:
+            name: consul-dependency-<app-name>
+        - name: consul-ctmpl
+          configMap:
+            name: consul-ctmpl-<app-name>
+        - name: consul-templated
+          configMap:
+            name: consul-templated-<app-name>
+      containers:
+        - name: <app-name>
+          command: ["/bin/sh", "-c", "cd /DG/activeRelease/bin && sh startup_corpsoapmgmt.sh start"]
+          ##command: ["/bin/sh", "-c", "trap : TERM INT; sleep infinity & wait"]
+          image: <imagename:tag>
+          #workingDir: /home/sredev
+          volumeMounts:
+            - name: dump
+              mountPath: /mnt/dump
+          env:
+            - name: DEPLOYMENT_TYPE
+              value: KUBERNETES
+            - name: JAVA_HOME
+              value: '/DGdata/java-11-openjdk-11.0.2.7-0.el7_6.x86_64'
+            - name: JAVAHOME
+              value: '/DGdata/java-11-openjdk-11.0.2.7-0.el7_6.x86_64/bin'
+            - name: JAVA_HOME
+              value: '/DGdata/java-11-openjdk-11.0.2.7-0.el7_6.x86_64'              
+            - name: SERVICETYPE
+              value: CORPSOAPMgmt
+            - name: CLUSTERID
+              value: '<CLUSTERID>'
+            - name: REMOTE_CLUSTERID
+              value: '<REMOTE_CLUSTERID>'
+            - name: COUNTRYCODE
+              value: '<COUNTRYCODE>'
+            - name: SIGNALINGCARDID
+              value: '127'
+            - name: SIGNALINGCARDNAME
+              value: CORPSOAPMg
+            - name: MY_POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+            - name: MY_NODE_IP 
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
+            - name: PTTSERVERID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name                                    
+          #resources:
+          #  requests:
+           #   memory: 500Mi
+           # limits:
+            #  memory: 2Gi
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            runAsUser: 65000
+            runAsGroup: 65000
+            runAsNonRoot: true
+          livenessProbe:
+            httpGet:
+              path: /probes/livenessState
+              port: 8080
+              httpHeaders:
+                - name: Host
+                  value: localhost
+            initialDelaySeconds: 120
+            periodSeconds: 30
+            timeoutSeconds: 10
+            failureThreshold: 6
+          readinessProbe:
+            failureThreshold: 15
+            httpGet:
+              httpHeaders:
+              - name: Host
+                value: localhost
+              path: /health
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 10
+          lifecycle:
+            preStop:
+              exec:
+                command: ["/bin/sh", "-c", "cd /DG/activeRelease/bin && sh startup_corpsoapmgmt_K8s.sh stop"]

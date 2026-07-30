@@ -1,0 +1,137 @@
+/***************************************************************************************************
+ * Copyright Motorola Solutions, Inc. and/or Kodiak Networks, Inc.                                 *
+ * All Rights Reserved                                                                             *
+ * Motorola Solutions Confidential Restricted                                                      *
+ **************************************************************************************************/
+package com.kodiak.inboundservices.soap.corpmgmt.ttro.dto;
+
+import com.kodiak.common.resources.KnGDPRTemplate;
+
+import java.util.Objects;
+
+public class KnSubsEmergencyAttributesDTO{
+
+    private String mdn;
+
+    private Integer emergDestTypeIntf;
+
+    private Integer emergCallType;
+
+    private Integer emergCnclPermission;
+
+    private Integer emergLmrBehaviour;
+
+    private Integer emergInitPermission;
+
+    private Integer emergOriginBitSet;
+
+    private Integer emergTermBitSet;
+    private String emergConfigTimer;
+    private Integer emergRecvIndicatorBitSet;
+
+
+    public String getMdn() {
+        return mdn;
+    }
+
+    public void setMdn(String mdn) {
+        this.mdn = mdn;
+    }
+
+    public Integer getEmergDestTypeIntf() {
+        return emergDestTypeIntf;
+    }
+
+    public void setEmergDestTypeIntf(Integer emergDestTypeIntf) {
+        this.emergDestTypeIntf = emergDestTypeIntf;
+    }
+
+    public Integer getEmergCallType() {
+        return emergCallType;
+    }
+
+    public void setEmergCallType(Integer emergCallType) {
+        this.emergCallType = emergCallType;
+    }
+
+    public Integer getEmergCnclPermission() {
+        return emergCnclPermission;
+    }
+
+    public void setEmergCnclPermission(Integer emergCnclPermission) {
+        this.emergCnclPermission = emergCnclPermission;
+    }
+
+    public Integer getEmergLmrBehaviour() {
+        return emergLmrBehaviour;
+    }
+
+    public void setEmergLmrBehaviour(Integer emergLmrBehaviour) {
+        this.emergLmrBehaviour = emergLmrBehaviour;
+    }
+
+    public Integer getEmergInitPermission() {
+        return emergInitPermission;
+    }
+
+    public void setEmergInitPermission(Integer emergInitPermission) {
+        this.emergInitPermission = emergInitPermission;
+    }
+
+    public Integer getEmergOriginBitSet() {
+        return emergOriginBitSet;
+    }
+
+    public void setEmergOriginBitSet(Integer emergOriginBitSet) {
+        this.emergOriginBitSet = emergOriginBitSet;
+    }
+
+    public Integer getEmergTermBitSet() {
+        return emergTermBitSet;
+    }
+
+    public void setEmergTermBitSet(Integer emergTermBitSet) {
+        this.emergTermBitSet = emergTermBitSet;
+    }
+
+    public String getEmergConfigTimer() {
+        return emergConfigTimer;
+    }
+
+    public void setEmergConfigTimer(String emergConfigTimer) {
+        this.emergConfigTimer = emergConfigTimer;
+    }
+
+
+    public Integer getEmergRecvIndicatorBitSet() {
+        return emergRecvIndicatorBitSet;
+    }
+
+    public void setEmergRecvIndicatorBitSet(Integer emergRecvIndicatorBitSet) {
+        this.emergRecvIndicatorBitSet = emergRecvIndicatorBitSet;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        KnSubsEmergencyAttributesDTO that = (KnSubsEmergencyAttributesDTO) o;
+        return Objects.equals(emergDestTypeIntf, that.emergDestTypeIntf) && Objects.equals(emergCallType, that.emergCallType) && Objects.equals(emergCnclPermission, that.emergCnclPermission) && Objects.equals(emergInitPermission, that.emergInitPermission) && Objects.equals(emergOriginBitSet, that.emergOriginBitSet) && Objects.equals(emergTermBitSet, that.emergTermBitSet);
+    }
+
+    @Override
+    public String toString() {
+        return "KnSubsEmergencyAttributesDTO{" +
+                "mdn='" + KnGDPRTemplate.mdn(mdn )+ '\'' +
+                ", emergDestTypeIntf=" + emergDestTypeIntf +
+                ", emergCallType=" + emergCallType +
+                ", emergCnclPermission=" + emergCnclPermission +
+                ", emergLmrBehaviour=" + emergLmrBehaviour +
+                ", emergInitPermission=" + emergInitPermission +
+                ", emergOriginBitSet=" + emergOriginBitSet +
+                ", emergTermBitSet=" + emergTermBitSet +
+                ", emergConfigTimer=" + emergConfigTimer +
+                ", emergRecvIndicatorBitSet=" + emergRecvIndicatorBitSet +
+                '}';
+    }
+}

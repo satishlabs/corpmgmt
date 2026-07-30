@@ -1,0 +1,18 @@
+FROM msidevregistrt.azurecr.io/rhel810_golden/rhel810_platform_consul:15.0_POC_GW
+ 
+USER 0
+
+COPY config /config
+
+ENV DEPLOYMENT_TYPE=DATACENTER
+
+RUN mkdir -p /DG/Releases/Release_<tag> && /bin/ln -svf /DG/Releases/Release_<tag> /DG/activeRelease &&\
+    mv /config/* /DG/activeRelease/ &&\
+    ln -sf /DG/activeRelease/lib/perl_lib_8/ /DG/activeRelease/lib/perl_lib &&\
+    ln -sf /DG/activeRelease/lib/python_lib_8/ /DG/activeRelease/lib/python_lib  &&\
+    rm -rf /etc/kodiakDG.conf && /bin/ln -svf /DG/activeRelease/Tools/kodiakDG.conf /etc/kodiakDG.conf &&\
+    chown -Rv root:kodiakgroup /opt  && chmod -Rv 770 /opt /DG/activeRelease &&\
+    cp -f /DG/activeRelease/Tools/ContainerStartUp/*.service /etc/systemd/system &&\
+    systemctl enable contconfig.service &&\
+    cd /DG/activeRelease && rm -rf Tools/Subscriber_Migration lib/NuoDB cli Patches/DBPatches MediaMgr Tools/CommonTools IDAP_scripts &&\
+    rm -rf /config /tmp/*

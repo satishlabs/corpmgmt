@@ -1,0 +1,17 @@
+FROM registry.access.redhat.com/ubi7/ubi:7.9-372
+ 
+USER 0
+
+COPY config /config
+
+RUN groupadd -r kodapp -g 65000 &&\
+    useradd -m kodapp -u 65000 -g 65000 && \
+    yum repolist  && yum clean all &&\
+    mkdir -p  /DG/activeRelease /DGdata /DGlogs &&\
+    cd /config && tar -xvzf java-11-openjdk-11.0.2.7-0.el7_6.x86_64.tar && mv /config/java-11-openjdk-11.0.2.7-0.el7_6.x86_64 /DGdata && rm -rf java*.tar && ln -sf /DGdata/java-11-openjdk-11.0.2.7-0.el7_6.x86_64/bin/java /usr/bin/java &&\
+    mv /config/*  /DG/activeRelease && chmod +x /DG/activeRelease/bin/startup_corpsoapmgmt.sh &&\
+    chmod 755 -R /DG/activeRelease/* &&\
+    chown kodapp:kodapp -R /DG/* &&\
+    chown kodapp:kodapp  /DGlogs &&\
+    chmod 755 -R /DG/activeRelease/* &&\
+    rm -rf /config

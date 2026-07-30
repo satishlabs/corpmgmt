@@ -1,0 +1,1090 @@
+{
+	"PegIDDtls" :
+ 	 [
+	   {"OM_ID": 36550,
+	  	"ALARMCODE": null,
+	  	"ALARM_SEVERITY": 3,
+	  	"COLLECTION_PERIOD": 300,
+	  	"DEPLOYMENTTYPE": 1,
+	  	"DESCRIPTION": "Total number of get group ugwconfig requests received.",
+	  	"EMSDGPEGTYPE": "DG",
+	  	"HighWaterMarkDtls":
+ 	  	{
+	  		"DEFAULTHWMVALUE": null
+	  			},
+	  	"ISPOLLED": 1,
+	  	"IS_COMMONPEG": null,
+	  	"IS_MULTIINSTANCE": 0,
+	  	"IS_SUPLEMENTARY_OM": 0,
+	  	"LICENSE_BIT": null,
+	  	"LowWaterMarkDtls":
+ 	  	{
+	  		"DEFAULTLWMVALUE": null
+	  			},
+	  	"MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+	  	"MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+	  	"NUM_SAMPLES": null,
+	  	"OM_DATA_TYPE": 1,
+	  	"OM_NAME": "WPT_POCCORP_NUM_GET_GROUP_UGWCONFIG_REQ",
+	  	"OM_TYPE": 1,
+	  	"RQD_MCVSPERFPEGTBL": null,
+	  	"SERVICE_TYPE": "CORPSOAPMgmt",
+	  	"SUBSYSTEM_ID": 727,
+	  	"THRESHOLD_ENABLED": 0
+	}
+,
+	  	{"OM_ID": 36551,
+	  	"ALARMCODE": null,
+	  	"ALARM_SEVERITY": 3,
+	  	"COLLECTION_PERIOD": 300,
+	  	"DEPLOYMENTTYPE": 1,
+	  	"DESCRIPTION": "Total number of get group ugwconfig requests successful.",
+	  	"EMSDGPEGTYPE": "DG",
+	  	"HighWaterMarkDtls":
+ 	  	{
+	  		"DEFAULTHWMVALUE": null
+	  			},
+	  	"ISPOLLED": 1,
+	  	"IS_COMMONPEG": null,
+	  	"IS_MULTIINSTANCE": 0,
+	  	"IS_SUPLEMENTARY_OM": 0,
+	  	"LICENSE_BIT": null,
+	  	"LowWaterMarkDtls":
+ 	  	{
+	  		"DEFAULTLWMVALUE": null
+	  			},
+	  	"MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+	  	"MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+	  	"NUM_SAMPLES": null,
+	  	"OM_DATA_TYPE": 1,
+	  	"OM_NAME": "WPT_POCCORP_NUM_GET_GROUP_UGWCONFIG_REQ_SUCC",
+	  	"OM_TYPE": 1,
+	  	"RQD_MCVSPERFPEGTBL": null,
+	  	"SERVICE_TYPE": "CORPSOAPMgmt",
+	  	"SUBSYSTEM_ID": 727,
+	  	"THRESHOLD_ENABLED": 0
+	}
+,
+		{"OM_ID": 36552,
+	  	"ALARMCODE": null,
+	  	"ALARM_SEVERITY": 3,
+	  	"COLLECTION_PERIOD": 300,
+	  	"DEPLOYMENTTYPE": 1,
+	  	"DESCRIPTION": "Total number of modify group ugwconfig requests received.",
+	  	"EMSDGPEGTYPE": "DG",
+	  	"HighWaterMarkDtls":
+ 	  	{
+	  		"DEFAULTHWMVALUE": null
+	  			},
+	  	"ISPOLLED": 1,
+	  	"IS_COMMONPEG": null,
+	  	"IS_MULTIINSTANCE": 0,
+	  	"IS_SUPLEMENTARY_OM": 0,
+	  	"LICENSE_BIT": null,
+	  	"LowWaterMarkDtls":
+ 	  	{
+	  		"DEFAULTLWMVALUE": null
+	  			},
+	  	"MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+	  	"MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+	  	"NUM_SAMPLES": null,
+	  	"OM_DATA_TYPE": 1,
+	  	"OM_NAME": "WPT_POCCORP_NUM_MODIFY_GROUP_UGWCONFIG_REQ",
+	  	"OM_TYPE": 1,
+	  	"RQD_MCVSPERFPEGTBL": null,
+	  	"SERVICE_TYPE": "CORPSOAPMgmt",
+	  	"SUBSYSTEM_ID": 727,
+	  	"THRESHOLD_ENABLED": 0
+	}
+,
+	
+	  	{"OM_ID": 36553,
+	  	"ALARMCODE": null,
+	  	"ALARM_SEVERITY": 3,
+	  	"COLLECTION_PERIOD": 300,
+	  	"DEPLOYMENTTYPE": 1,
+	  	"DESCRIPTION": "Total number of modify group ugwconfig requests successful.",
+	  	"EMSDGPEGTYPE": "DG",
+	  	"HighWaterMarkDtls":
+ 	  	{
+	  		"DEFAULTHWMVALUE": null
+	  			},
+	  	"ISPOLLED": 1,
+	  	"IS_COMMONPEG": null,
+	  	"IS_MULTIINSTANCE": 0,
+	  	"IS_SUPLEMENTARY_OM": 0,
+	  	"LICENSE_BIT": null,
+	  	"LowWaterMarkDtls":
+ 	  	{
+	  		"DEFAULTLWMVALUE": null
+	  			},
+	  	"MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+	  	"MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+	  	"NUM_SAMPLES": null,
+	  	"OM_DATA_TYPE": 1,
+	  	"OM_NAME": "WPT_POCCORP_NUM_MODIFY_GROUP_UGWCONFIG_REQ_SUCC",
+	  	"OM_TYPE": 1,
+	  	"RQD_MCVSPERFPEGTBL": null,
+	  	"SERVICE_TYPE": "CORPSOAPMgmt",
+	  	"SUBSYSTEM_ID": 727,
+	  	"THRESHOLD_ENABLED": 0
+	}
+,
+	  	{"OM_ID": 36554,
+	  	"ALARMCODE": null,
+	  	"ALARM_SEVERITY": 3,
+	  	"COLLECTION_PERIOD": 300,
+	  	"DEPLOYMENTTYPE": 1,
+	  	"DESCRIPTION": "Total number of assign common sublists to suscriber requests received.",
+	  	"EMSDGPEGTYPE": "DG",
+	  	"HighWaterMarkDtls":
+ 	  	{
+	  		"DEFAULTHWMVALUE": null
+	  			},
+	  	"ISPOLLED": 1,
+	  	"IS_COMMONPEG": null,
+	  	"IS_MULTIINSTANCE": 0,
+	  	"IS_SUPLEMENTARY_OM": 0,
+	  	"LICENSE_BIT": null,
+	  	"LowWaterMarkDtls":
+ 	  	{
+	  		"DEFAULTLWMVALUE": null
+	  			},
+	  	"MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+	  	"MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+	  	"NUM_SAMPLES": null,
+	  	"OM_DATA_TYPE": 1,
+	  	"OM_NAME": "ASSIGN_COMMON_SUBLIST_TO_SUBSCRIBER_REQ",
+	  	"OM_TYPE": 1,
+	  	"RQD_MCVSPERFPEGTBL": null,
+	  	"SERVICE_TYPE": "CORPSOAPMgmt",
+	  	"SUBSYSTEM_ID": 727,
+	  	"THRESHOLD_ENABLED": 0
+	}
+,
+		{"OM_ID": 36555,
+	  	"ALARMCODE": null,
+	  	"ALARM_SEVERITY": 3,
+	  	"COLLECTION_PERIOD": 300,
+	  	"DEPLOYMENTTYPE": 1,
+	  	"DESCRIPTION": "Total number of assign common sublists to suscriber requests successful.",
+	  	"EMSDGPEGTYPE": "DG",
+	  	"HighWaterMarkDtls":
+ 	  	{
+	  		"DEFAULTHWMVALUE": null
+	  			},
+	  	"ISPOLLED": 1,
+	  	"IS_COMMONPEG": null,
+	  	"IS_MULTIINSTANCE": 0,
+	  	"IS_SUPLEMENTARY_OM": 0,
+	  	"LICENSE_BIT": null,
+	  	"LowWaterMarkDtls":
+ 	  	{
+	  		"DEFAULTLWMVALUE": null
+	  			},
+	  	"MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+	  	"MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+	  	"NUM_SAMPLES": null,
+	  	"OM_DATA_TYPE": 1,
+	  	"OM_NAME": "ASSIGN_COMMON_SUBLIST_TO_SUBSCRIBER_REQ_SUCCESS",
+	  	"OM_TYPE": 1,
+	  	"RQD_MCVSPERFPEGTBL": null,
+	  	"SERVICE_TYPE": "CORPSOAPMgmt",
+	  	"SUBSYSTEM_ID": 727,
+	  	"THRESHOLD_ENABLED": 0
+	}
+,
+
+		{"OM_ID": 36556,
+	  	"ALARMCODE": null,
+	  	"ALARM_SEVERITY": 3,
+	  	"COLLECTION_PERIOD": 300,
+	  	"DEPLOYMENTTYPE": 1,
+	  	"DESCRIPTION": "Total number of unassign common sublists to suscriber requests received.",
+	  	"EMSDGPEGTYPE": "DG",
+	  	"HighWaterMarkDtls":
+ 	  	{
+	  		"DEFAULTHWMVALUE": null
+	  			},
+	  	"ISPOLLED": 1,
+	  	"IS_COMMONPEG": null,
+	  	"IS_MULTIINSTANCE": 0,
+	  	"IS_SUPLEMENTARY_OM": 0,
+	  	"LICENSE_BIT": null,
+	  	"LowWaterMarkDtls":
+ 	  	{
+	  		"DEFAULTLWMVALUE": null
+	  			},
+	  	"MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+	  	"MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+	  	"NUM_SAMPLES": null,
+	  	"OM_DATA_TYPE": 1,
+	  	"OM_NAME": "UNASSIGN_COMMON_SUBLIST_TO_SUBSCRIBER_REQ",
+	  	"OM_TYPE": 1,
+	  	"RQD_MCVSPERFPEGTBL": null,
+	  	"SERVICE_TYPE": "CORPSOAPMgmt",
+	  	"SUBSYSTEM_ID": 727,
+	  	"THRESHOLD_ENABLED": 0
+	}
+,
+	  	{"OM_ID": 36557,
+	  	"ALARMCODE": null,
+	  	"ALARM_SEVERITY": 3,
+	  	"COLLECTION_PERIOD": 300,
+	  	"DEPLOYMENTTYPE": 1,
+	  	"DESCRIPTION": "Total number of unassign common sublists to suscriber requests successful.",
+	  	"EMSDGPEGTYPE": "DG",
+	  	"HighWaterMarkDtls":
+ 	  	{
+	  		"DEFAULTHWMVALUE": null
+	  			},
+	  	"ISPOLLED": 1,
+	  	"IS_COMMONPEG": null,
+	  	"IS_MULTIINSTANCE": 0,
+	  	"IS_SUPLEMENTARY_OM": 0,
+	  	"LICENSE_BIT": null,
+	  	"LowWaterMarkDtls":
+ 	  	{
+	  		"DEFAULTLWMVALUE": null
+	  			},
+	  	"MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+	  	"MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+	  	"NUM_SAMPLES": null,
+	  	"OM_DATA_TYPE": 1,
+	  	"OM_NAME": "UNASSIGN_COMMON_SUBLIST_TO_SUBSCRIBER_REQ_SUCCESS",
+	  	"OM_TYPE": 1,
+	  	"RQD_MCVSPERFPEGTBL": null,
+	  	"SERVICE_TYPE": "CORPSOAPMgmt",
+	  	"SUBSYSTEM_ID": 727,
+	  	"THRESHOLD_ENABLED": 0
+	},
+		 {"OM_ID": 36558,
+		 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Total number of get device list requests recieved.",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": null,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_GET_DEVICE_LIST_REQ",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": null,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {"OM_ID": 36559,
+			"ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Total number of get device list requests recieved and processed successfully.",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": null,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_GET_DEVICE_LIST_REQ_SUCCESS",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": null,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {"OM_ID": 36560,
+			 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Total number of get device details request recieved.",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": null,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_GET_DEVICE_DETAILS_REQ",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": null,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {"OM_ID": 36561,
+			 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Total number of get device details request recieved and proccessed successfully",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": null,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_GET_DEVICE_DETAILS_SUCCESS",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": null,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {
+			 "OM_ID": 36562,
+			 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Total number of Subscriber Stats for Corp requests received.",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": null,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_GET_SUBSCRIBER_STATS_REQ",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": null,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {
+			 "OM_ID": 36563,
+			 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Total number of Subscriber Stats for Corp request successful.",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": null,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_GET_SUBSCRIBER_STATS_RES_SUCCESS",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": null,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {
+			 "OM_ID": 36564,
+			 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Total number of Device Stats for Corp requests received.",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": null,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_GET_DEVICE_STATS_REQ",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": null,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {
+			 "OM_ID": 36565,
+			 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Total number of Device Stats for Corp requests successful.",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": null,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_GET_DEVICE_STATS_RES_SUCCESS",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": null,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {
+			 "OM_ID": 36566,
+			 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Total number of Group Stats for Corp requests received.",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": null,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_GET_GROUP_STATS_REQ",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": null,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {
+			 "OM_ID": 36567,
+			 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Total number of Group Stats for Corp requests successful.",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": null,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_GET_GROUP_STATS_RES_SUCCESS",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": null,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {
+			 "OM_ID": 36562,
+			 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Total number of Subscriber Stats for Corp requests received.",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": null,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_GET_SUBSCRIBER_STATS_REQ",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": null,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {
+			 "OM_ID": 36563,
+			 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Total number of Subscriber Stats for Corp request successful.",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": null,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_GET_SUBSCRIBER_STATS_REQ_SUCCESS",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": null,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {
+			 "OM_ID": 36564,
+			 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Total number of Device Stats for Corp requests received.",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": null,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_GET_DEVICE_STATS_REQ",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": null,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {
+			 "OM_ID": 36565,
+			 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Total number of Device Stats for Corp requests successful.",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": null,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_GET_DEVICE_STATS_REQ_SUCCESS",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": null,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {
+			 "OM_ID": 36566,
+			 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Total number of Group Stats for Corp requests received.",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": null,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_GET_GROUP_STATS_REQ",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": null,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {
+			 "OM_ID": 36567,
+			 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Total number of Group Stats for Corp requests successful.",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": null,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_GET_GROUP_STATS_REQ_SUCCESS",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": null,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {
+			 "OM_ID": 36568,
+			 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Total number of Update Corporate FS for Corp requests received.",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": null,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_UPDATE_CORPORATE_FS_REQ",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": null,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {
+			 "OM_ID": 36569,
+			 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Total number of Update Corporate FS for Corp requests successful.",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": null,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_UPDATE_CORPORATE_FS_REQ_SUCCESS",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": null,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {
+			 "OM_ID": 36549,
+			 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Number of requests received for Getting Subscriber client settings and processed successfully.",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": null,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_GET_SUBSCRIBER_CLIENT_SETTINGS_REQ_SUCC",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": null,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {
+			 "OM_ID": 36550,
+			 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Total number of get group ugwconfig requests received.",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": null,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_GET_GROUP_UGWCONFIG_REQ",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": null,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {
+			 "OM_ID": 36570,
+			 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Total number of Get Cororate FS requests received.",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": null,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_GET_CORPORATE_FS_REQ",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": null,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {
+			 "OM_ID": 36571,
+			 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Total number of Get Cororate FS requests received and processed successfully",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": null,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_GET_CORPORATE_FS_REQ_SUCCESS",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": null,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {
+			 "OM_ID": 36574,
+			 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Number of requests received for clone contacts groups and features and processed successfully",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": 0,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_CLONE_CONTACTS_GROUP_FEATURE_REQ",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": 1,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {
+			 "OM_ID": 36575,
+			 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Number of requests success for clone contacts groups and features and processed successfully",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": 0,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_CLONE_CONTACTS_GROUP_FEATURE_SUCCESS",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": 1,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {
+			 "OM_ID": 36576,
+			 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Number of requests failure for Getting Subscriber client settings and processed successfully",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": 0,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_CLONE_CONTACTS_GROUP_FEATURE_FAILURE",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": 1,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 },
+		 {
+			 "OM_ID": 36577,
+			 "ALARMCODE": null,
+			 "ALARM_SEVERITY": 3,
+			 "COLLECTION_PERIOD": 300,
+			 "DEPLOYMENTTYPE": 1,
+			 "DESCRIPTION": "Number of requests received for Latency of clone contacts groups and features and processed successfully",
+			 "EMSDGPEGTYPE": "DG",
+			 "HighWaterMarkDtls":
+			 {
+				 "DEFAULTHWMVALUE": null
+			 },
+			 "ISPOLLED": 1,
+			 "IS_COMMONPEG": 0,
+			 "IS_MULTIINSTANCE": 0,
+			 "IS_SUPLEMENTARY_OM": 0,
+			 "LICENSE_BIT": null,
+			 "LowWaterMarkDtls":
+			 {
+				 "DEFAULTLWMVALUE": null
+			 },
+			 "MANAGEMENTOBJECTINSTANCE": "CORPSOAPMgmt",
+			 "MICROSVC_SERVICETYPE": "CORPSOAPMgmt",
+			 "NUM_SAMPLES": null,
+			 "OM_DATA_TYPE": 1,
+			 "OM_NAME": "NUM_CLONE_CONTACTS_GROUP_FEATURE_AVG_LATENCY",
+			 "OM_TYPE": 1,
+			 "RQD_MCVSPERFPEGTBL": 1,
+			 "SERVICE_TYPE": "CORPSOAPMgmt",
+			 "SUBSYSTEM_ID": 727,
+			 "THRESHOLD_ENABLED": 0
+		 }
+
+			 ]}

@@ -1,0 +1,22 @@
+#
+# Copyright Motorola Solutions, Inc. and/or Kodiak Networks, Inc.                                 
+# All Rights Reserved                                                                             
+# Motorola Solutions Confidential Restricted                                                      
+#
+apiVersion: v1
+kind: Service
+metadata:
+  name: prod-corpsoapmgmt-v1
+  namespace: <NginxNamespace>
+  labels:
+    app: <app-name>
+    component: <component>
+    environment: <env>
+  annotations:
+    owner: <owner>
+    repo: <repo-name>
+    k8buildartifactver: <k8buildartifactver>
+spec:
+  externalName: prod-corpsoapmgmt-v1.query.kodiakptt.com
+  sessionAffinity: None
+  type: ExternalName

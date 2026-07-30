@@ -1,0 +1,1077 @@
+<!--
+Copyright Motorola Solutions, Inc. and/or Kodiak Networks, Inc.
+All Rights Reserved
+Motorola Solutions Confidential Restricted
+-->
+
+<sub-errorcode-config>
+    <sub-errorcode id="DUPLICATE_CONTACTS">
+        <attribute>addedMembers, removedMembers, mdn, groupMembers, mdnList, addedMdnList,
+            removedMdnList, sublistMemberProperties, modifiedMembers, targetMdnList</attribute>
+        <msg>Duplicate MDNs are not allowed.</msg>
+        <fcode>24505</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="DUPLICATE_SUBLISTIDS">
+        <attribute>addedSublistIds,removedSublistIds,sublistIds</attribute>
+        <msg>Duplicate Sublist ids are not allowed.</msg>
+        <fcode>24507</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="DUPLICATE_GROUPIDS">
+        <attribute>assignedGroupIdList,unAssignedGroupIdList, groupIds</attribute>
+        <msg>Duplicate Group ids are not allowed.</msg>
+        <fcode>24547</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="DUPLICATES_ACCROSS">
+        <attribute>priority</attribute>
+        <msg>Duplicate priority not allowed.</msg>
+        <fcode>24556</fcode>
+    </sub-errorcode>  
+    <sub-errorcode id="DUPLICATES_ACCROSS">
+        <attribute>groupId</attribute>
+        <msg>Same group ids cannot be present in one or more list.</msg>
+        <fcode>24548</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>sublistId</attribute>
+        <msg>Invalid Sublist Id(s).</msg>
+        <fcode>24506</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>corpId,extCorpId</attribute>
+        <msg>Invalid CorpId.</msg>
+        <fcode>24503</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>groupMdn,mdn,subscriberMdn,fromMdn,toMdn</attribute>
+        <msg>Invalid mdn(s).</msg>
+        <fcode>24504</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>applicationId</attribute>
+        <msg>Invalid ApplicationId.</msg>
+        <fcode>24541</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>transactionId</attribute>
+        <msg>Invalid TransactionId.</msg>
+        <fcode>24542</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>protocolVersion</attribute>
+        <msg>Invalid Potocol Version.</msg>
+        <fcode>24540</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>clientType</attribute>
+        <msg>Invalid clientType.</msg>
+        <fcode>24539</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>groupId,assignedGroupIdList,unAssignedGroupIdList</attribute>
+        <msg>Invalid Group Id.</msg>
+        <fcode>24515</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>groupName, newGroupName</attribute>
+        <msg>Invalid Group name.</msg>
+        <fcode>24514</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>sublistName, newSublistName</attribute>
+        <msg>Invalid Sublist name</msg>
+        <fcode>24510</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>displayName</attribute>
+        <msg>Invalid Display name(s).</msg>
+        <fcode>24517</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>newContactName</attribute>
+        <msg>Invalid Contact name(s).</msg>
+        <fcode>24517</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>filterType</attribute>
+        <msg>Invalid Filter type</msg>
+        <fcode>24513</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="EMPTY">
+        <attribute>mdnList</attribute>
+        <msg>Empty mdn list is not allowed.</msg>
+        <fcode>24508</fcode>
+    </sub-errorcode>
+    <!--<sub-errorcode id="EMPTY">
+        <attribute>sublist, sublistIds</attribute>
+        <msg>Empty Sublist list not allowed.</msg>
+        <fcode>24509</fcode>
+    </sub-errorcode>-->
+    <sub-errorcode id="EMPTY">
+        <attribute>request</attribute>
+        <msg>Invalid Request Data.</msg>
+        <fcode>24502</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="EMPTY">
+        <attribute>contactList</attribute>
+        <msg>Empty contact list is not allowed.</msg>
+        <fcode>24516</fcode>
+    </sub-errorcode>
+    <!--<sub-errorcode id="EMPTY">
+        <attribute>groupId</attribute>
+        <msg>Atleast one groupId required</msg>
+        <fcode>24549</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="SUBLIST_EXISTS_IN_LIST">
+        <attribute>sublistId</attribute>
+        <msg>SublistId found in one or more sublist list.</msg>
+        <fcode>24521</fcode>
+    </sub-errorcode>-->
+    <sub-errorcode id="DUPLICATES_ACCROSS">
+        <attribute>mdn</attribute>
+        <msg>Same Mdn cannot be present in more than one list.</msg>
+        <fcode>24519</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="DUPLICATES_ACCROSS">
+        <attribute>sublistId</attribute>
+        <msg>Same Sublist ids cannot be present in one or more list.</msg>
+        <fcode>24518</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="MDN_EXISTS_IN_LIST">
+        <attribute>groupMdn,subscriberMdn</attribute>
+        <msg>Subscriber Mdn found in one or more mdn list.</msg>
+        <fcode>24520</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>PARAMETER</attribute>
+        <msg>Invalid Parameters.</msg>
+        <fcode>XXXX</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>versionId</attribute>
+        <msg>Invalid VersionId</msg>
+        <fcode>24511</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>sublistIds</attribute>
+        <msg>Multiple Sublist Ids not allowed</msg>
+        <fcode>24522</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>inContextId</attribute>
+        <msg>Invalid inContextId</msg>
+        <fcode>24523</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>idType</attribute>
+        <msg>Invalid idType</msg>
+        <fcode>24524</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>idList</attribute>
+        <msg>Invalid idList(s)</msg>
+        <fcode>24527</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>contactPairing</attribute>
+        <msg>Invalid contactPairing</msg>
+        <fcode>24532</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>distribution</attribute>
+        <msg>Invalid distribution</msg>
+        <fcode>24531</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>supervisor</attribute>
+        <msg>Invalid supervisor</msg>
+        <fcode>24529</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>masterListVersionId</attribute>
+        <msg>Invalid MasterList VersionId</msg>
+        <fcode>24526</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="MISSING">
+        <attribute>inContextId</attribute>
+        <msg>InContextId not present in idList</msg>
+        <fcode>24525</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>inContextIdList</attribute>
+        <msg>Invalid inContextIdList</msg>
+        <fcode>24528</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>groupType,newGroupType</attribute>
+        <msg>Invalid Group Type</msg>
+        <fcode>24530</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>activationCode</attribute>
+        <msg>Invalid Activation Code</msg>
+        <fcode>24533</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>body</attribute>
+        <msg>Invalid Email Body</msg>
+        <fcode>24536</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>subject</attribute>
+        <msg>Invalid Email Subject</msg>
+        <fcode>24537</fcode>
+    </sub-errorcode>
+     <sub-errorcode id="INVALID">
+        <attribute>to</attribute>
+        <msg>Invalid to Email Id</msg>
+        <fcode>24534</fcode>
+    </sub-errorcode>
+     <sub-errorcode id="INVALID">
+        <attribute>from</attribute>
+        <msg>Invalid from Email Id</msg>
+        <fcode>24535</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="MINIMUM">
+        <attribute>groupMembers</attribute>
+        <msg>Atleast one Dispatcher Required for a Dispatch Group</msg>
+        <fcode>24538</fcode>
+    </sub-errorcode>
+
+      <sub-errorcode id="INVALID">
+        <attribute>extIdList-idType(1),extIdList-idType(2)</attribute>
+        <msg>Invalid idList(s)</msg>
+        <fcode>24527</fcode>
+    </sub-errorcode>
+     <sub-errorcode id="INVALID">
+        <attribute>extInContextId-idType(1),extInContextId-idType(2)</attribute>
+        <msg>Invalid inContextId</msg>
+        <fcode>24523</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>cc</attribute>
+        <msg>Invalid CC Email Id</msg>
+        <fcode>24543</fcode>
+    </sub-errorcode>
+         <sub-errorcode id="INVALID">
+        <attribute>bcc</attribute>
+        <msg>Invalid BCC Email Id</msg>
+        <fcode>24544</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="MULTIPLE">
+        <attribute>mdnList</attribute>
+        <msg>Multiple subscribers are not allowed</msg>
+        <fcode>24546</fcode>
+    </sub-errorcode>
+
+    <sub-errorcode id="INVALID">
+        <attribute>mode</attribute>
+        <msg>Invalid mode</msg>
+        <fcode>24554</fcode>
+    </sub-errorcode>
+     <sub-errorcode id="INVALID">
+        <attribute>tgScanningClientFeaturebit</attribute>
+        <msg>Invalid TGSC Bit</msg>
+        <fcode>24555</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>filterType</attribute>
+        <msg>Invalid Filter Type</msg>
+        <fcode>24513</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>fetchSize,fetchSize100,fetchSize1000,fetchSize200</attribute>
+        <msg>Invalid Fetch Size</msg>
+        <fcode>24551</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>nextToken</attribute>
+        <msg>Invalid Next Token</msg>
+        <fcode>24550</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>sortType</attribute>
+        <msg>Invalid Sort Type</msg>
+        <fcode>24552</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>subsType</attribute>
+        <msg>Invalid subscriber type</msg>
+        <fcode>24553</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>name</attribute>
+        <msg>Invalid Display name(s)</msg>
+        <fcode>24517</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="MINIMUMBROADCASTER">
+        <attribute>groupMembers</attribute>
+        <msg>Atleast one Broadcaster Required for Broadcast Group</msg>
+        <fcode>24559</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>isBroadcaster</attribute>
+        <msg>Invalid isBroadcaster</msg>
+        <fcode>24558</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>overrideDND</attribute>
+        <msg>Invalid overrideDND</msg>
+        <fcode>24557</fcode>
+    </sub-errorcode>
+
+    <sub-errorcode id="INVALID">
+        <attribute>callPermission</attribute>
+        <msg>Invalid Call Permission</msg>
+        <fcode>24560</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>avatar</attribute>
+        <msg>Invalid avatar</msg>
+        <fcode>24561</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>channel</attribute>
+        <msg>Invalid channel</msg>
+        <fcode>24562</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>priority</attribute>
+        <msg>Invalid priority</msg>
+        <fcode>24563</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="DUPLICATES_ACCROSS">
+        <attribute>channel</attribute>
+        <msg>Duplicate channel not allowed.</msg>
+        <fcode>24564</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>isLocWatcher</attribute>
+        <msg>Invalid LocWatcher</msg>
+        <fcode>24566</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>ptx</attribute>
+        <msg>Invalid Push To Text bit</msg>
+        <fcode>24567</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>ptmd</attribute>
+        <msg>Invalid Push To Multimedia bit</msg>
+        <fcode>24568</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>ptloc</attribute>
+        <msg>Invalid Push To Location bit</msg>
+        <fcode>24569</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>tgsclnt</attribute>
+        <msg>Invalid TGSC Client bit</msg>
+        <fcode>24570</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>subscriptionType</attribute>
+        <msg>Invalid subscriptionType</msg>
+        <fcode>24571</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>enablePttRadio</attribute>
+        <msg>Invalid PttRadio</msg>
+        <fcode>24572</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="EMPTY">
+        <attribute>subsProperties</attribute>
+        <msg>At least one subsProperties should present</msg>
+        <fcode>24573</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>eMailAddress</attribute>
+        <msg>Invalid eMailAddress</msg>
+        <fcode>24574</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>dispatchType</attribute>
+        <msg>Invalid dispatchType</msg>
+        <fcode>24575</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>userId</attribute>
+        <msg>Invalid userId</msg>
+        <fcode>24576</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>appId</attribute>
+        <msg>Invalid appId</msg>
+        <fcode>24577</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>brdcrmb</attribute>
+        <msg>Invalid Bread Crumb</msg>
+        <fcode>24578</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>geofnc</attribute>
+        <msg>Invalid Geo Fence</msg>
+        <fcode>24579</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>serviceAuthStatus</attribute>
+        <msg>Invalid Service AuthStatus</msg>
+        <fcode>24580</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>ambientListening</attribute>
+        <msg>Invalid Ambient Listening</msg>
+        <fcode>24581</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>discreteListening</attribute>
+        <msg>Invalid Discrete Listening</msg>
+        <fcode>24582</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>userCheck</attribute>
+        <msg>Invalid User Check</msg>
+        <fcode>24583</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>userEnable</attribute>
+        <msg>Invalid User Enable</msg>
+        <fcode>24584</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="EMPTY">
+        <attribute>targetList</attribute>
+        <msg>Empty Target list is not allowed</msg>
+        <fcode>24585</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>remoteEmergPermission</attribute>
+        <msg>Invalid Remote Emergency Permission</msg>
+        <fcode>24586</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>emergCallType</attribute>
+        <msg>Invalid Emergency Call Type</msg>
+        <fcode>24587</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>emergCancelPermission</attribute>
+        <msg>Invalid Emergency Cancel Permission</msg>
+        <fcode>24588</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>emergInitPermission</attribute>
+        <msg>Invalid Emergency Initiate Permission</msg>
+        <fcode>24589</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>emergLMRBehavior</attribute>
+        <msg>Invalid Emergency LMR Behavior Flag</msg>
+        <fcode>24590</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>emergOriginBitSet</attribute>
+        <msg>Invalid Emergency Originator Bitset</msg>
+        <fcode>24591</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>emergTermBitSet</attribute>
+        <msg>Invalid Emergency Terminator Bitset</msg>
+        <fcode>24592</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>emergDestType</attribute>
+        <msg>Invalid Emergency Destination Type</msg>
+        <fcode>24593</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>priDestination</attribute>
+        <msg>Invalid Primary Destination</msg>
+        <fcode>24594</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>secDestination</attribute>
+        <msg>Invalid Secondary Destination</msg>
+        <fcode>24595</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="EMPTY">
+        <attribute>emergencyAttributes</attribute>
+        <msg>Empty Emergency Attributes is not allowed</msg>
+        <fcode>24596</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>hangTimeOut</attribute>
+        <msg>Invalid Hang Timer</msg>
+        <fcode>24597</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>emergOverrideDND</attribute>
+        <msg>Invalid Emergency DND Override Flag</msg>
+        <fcode>24598</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>emergHangTimeAddOn</attribute>
+        <msg>Invalid Emergency Hang Timer Add-On</msg>
+        <fcode>24599</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>emergAutoFloorTimer</attribute>
+        <msg>Invalid Emergency Auto Floor Timer</msg>
+        <fcode>24600</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="EMPTY">
+        <attribute>emergencyDestAttributes</attribute>
+        <msg>Empty Emergency Destination Attributes is not allowed</msg>
+        <fcode>24601</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="DUPLICATE_DESTINATIONS">
+        <attribute>destination</attribute>
+        <msg>Duplicate destination are not allowed</msg>
+        <fcode>24602</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="MDN_EXISTS_IN_DEST_LIST">
+        <attribute>subscriberMdn</attribute>
+        <msg>Subscriber's Phone Number is not allowed in the destination List</msg>
+        <fcode>24603</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="DUPLICATE_CONTACTS">
+        <attribute>aliasMdn, aliasMdnList</attribute>
+        <msg>Duplicate Alias MDNs are not allowed</msg>
+        <fcode>24604</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="DUPLICATE_CONTACTS">
+        <attribute>userId, userIdList</attribute>
+        <msg>Duplicate User Ids are not allowed</msg>
+        <fcode>24605</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="EMPTY">
+        <attribute>extSubs, requestParam</attribute>
+        <msg>Atleast one input required among mdn, aliasMdn, userId</msg>
+        <fcode>24606</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>aliasMdn</attribute>
+        <msg>Invalid aliasMdn(s)</msg>
+        <fcode>24607</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>emergDest</attribute>
+        <msg>Invalid Destination</msg>
+        <fcode>24608</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>zoneId</attribute>
+        <msg>Invalid Zone Id</msg>
+        <fcode>24609</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>zoneName</attribute>
+        <msg>Invalid Zone Name</msg>
+        <fcode>24610</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>channelId</attribute>
+        <msg>Invalid Channel Id</msg>
+        <fcode>24611</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="DUPLICATES_INLIST">
+        <attribute>groupId</attribute>
+        <msg>Duplicate Group Id not allowed for a Subscriber</msg>
+        <fcode>24612</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="DUPLICATES_ACCROSS">
+        <attribute>ZoneIdChannelId</attribute>
+        <msg>Duplicate Zone and Channel IDs not allowed in one or more List</msg>
+        <fcode>24613</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>tmpPwdMode</attribute>
+        <msg>Invalid Temp Password Mode</msg>
+        <fcode>24614</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>tmpPwd</attribute>
+        <msg>Invalid Temp Password</msg>
+        <fcode>24615</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>mcVideoTx</attribute>
+        <msg>Invalid MC Video Tx</msg>
+        <fcode>24616</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>mcVideoRx</attribute>
+        <msg>Invalid MC Video Rx</msg>
+        <fcode>24617</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>mcVideoGroupRx</attribute>
+        <msg>Invalid MC Video Group Rx</msg>
+        <fcode>24618</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>mcVideoConfirmedPull</attribute>
+        <msg>Invalid MC Video Confirmed Pull</msg>
+        <fcode>24619</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>mcVideoUnConfirmedPull</attribute>
+        <msg>Invalid MC Video UnConfirmed Pull</msg>
+        <fcode>24620</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>authType</attribute>
+        <msg>Invalid authType.</msg>
+        <fcode>26503</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>protocolVersion</attribute>
+        <msg>Invalid protocolVersion.</msg>
+        <fcode>26504</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>applicationId</attribute>
+        <msg>Invalid applicationId.</msg>
+        <fcode>26505</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>transactionId</attribute>
+        <msg>Invalid transactionId.</msg>
+        <fcode>26506</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>masterListVersionId</attribute>
+        <msg>Invalid masterListVersionId.</msg>
+        <fcode>26508</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>idList</attribute>
+        <msg>Invalid idList(s).</msg>
+        <fcode>26510</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>extIdList-idType(1),extIdList-idType(2)</attribute>
+        <msg>Invalid inContextId.</msg>
+        <fcode>26511</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="MISSING">
+        <attribute>inContextId</attribute>
+        <msg>InContextId not present in idList</msg>
+        <fcode>26512</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>billingNumber</attribute>
+        <msg>Invalid billing Number</msg>
+        <fcode>26513</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>extCorpId</attribute>
+        <msg>Invalid external corpid</msg>
+        <fcode>26514</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>pmdn</attribute>
+        <msg>Invalid subscriber MDN in Mark/Unmark List</msg>
+        <fcode>26516</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="DUPLICATES_MDNS">
+        <attribute>markList</attribute>
+        <msg>Duplicate mdns are not allowed in a marklist</msg>
+        <fcode>26518</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="DUPLICATES_MDNS">
+        <attribute>unMarkList</attribute>
+        <msg>Duplicate mdns are not allowed in a UnMarklist</msg>
+        <fcode>26519</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="EMPTY">
+        <attribute>unMarkList,markList</attribute>
+        <msg>Empty mark and unmark list is not allowed.</msg>
+        <fcode>26521</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>billingName</attribute>
+        <msg>Invalid billingName.</msg>
+        <fcode>26522</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>osmmsgType</attribute>
+        <msg>Invalid data for osmmsgType</msg>
+        <fcode>26523</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>osmmsgId</attribute>
+        <msg>Invalid data for osmmsgId</msg>
+        <fcode>26524</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>osmmsgShortText</attribute>
+        <msg>Invalid data for osmmsgShortText</msg>
+        <fcode>26525</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>osmmsgOrderId</attribute>
+        <msg>Invalid data for osmmsgOrderId</msg>
+        <fcode>26526</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>osmmsg</attribute>
+        <msg>Invalid data for osmmsg</msg>
+        <fcode>26527</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>osmDefault</attribute>
+        <msg>Invalid data for osmDefault</msg>
+        <fcode>26528</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>osmListName</attribute>
+        <msg>Invalid data for osmListName</msg>
+        <fcode>26529</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>isOsmAuthorized</attribute>
+        <msg>Invalid data for isOsmAuthorized</msg>
+        <fcode>26530</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>mcId, mcPttId, mcVideoId, mcDataId</attribute>
+        <msg>Invalid MCS Id(s).</msg>
+        <fcode>26531</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>profileName</attribute>
+        <msg>Invalid data for profileName</msg>
+        <fcode>26532</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>contactListId</attribute>
+        <msg>Invalid data for contactListId</msg>
+        <fcode>26533</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>listType</attribute>
+        <msg>Invalid ListType</msg>
+        <fcode>26534</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>userProfileId</attribute>
+        <msg>Invalid userProfileId</msg>
+        <fcode>26535</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>destAttributeCategory</attribute>
+        <msg>Invalid data for destAttributeCategory</msg>
+        <fcode>26536</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>destAttributeType</attribute>
+        <msg>Invalid data for destAttributeType</msg>
+        <fcode>26537</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>destAttributeUri</attribute>
+        <msg>Invalid data for destAttributeUri</msg>
+        <fcode>26538</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>locPublish</attribute>
+        <msg>Invalid locPublish</msg>
+        <fcode>26539</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>osm</attribute>
+        <msg>Invalid osm</msg>
+        <fcode>26540</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="DUPLICATE_DESTINATIONS_ATTRIBUTE">
+        <attribute>uri</attribute>
+        <msg>Duplicate destAttributeUri</msg>
+        <fcode>26541</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>startIndex</attribute>
+        <msg>Invalid startIndex</msg>
+        <fcode>26542</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>fetchSize</attribute>
+        <msg>Invalid fetchSize</msg>
+        <fcode>26543</fcode>
+    </sub-errorcode>
+     <sub-errorcode id="INVALID">
+        <attribute>userProfileName</attribute>
+        <msg>Invalid userProfileName</msg>
+        <fcode>26544</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>isDefaultProfile</attribute>
+        <msg>Invalid isDefaultProfile</msg>
+        <fcode>26545</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="DUPLICATE_PRIORITY_ACCROSS">
+        <attribute>group</attribute>
+        <msg>Different priority for same group not allowed</msg>
+        <fcode>26546</fcode>
+    </sub-errorcode>
+     <sub-errorcode id="INVALID">
+        <attribute>mcxGrpInd</attribute>
+        <msg>Invalid mcxGrpInd</msg>
+        <fcode>26547</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>mcDevice</attribute>
+        <msg>Invalid MC Device</msg>
+        <fcode>26548</fcode>
+    </sub-errorcode>
+
+    <sub-errorcode id="DUPLICATE_GROUP_NAME">
+        <attribute>grpNameList</attribute>
+        <msg>Duplicate groupe name not allowed</msg>
+        <fcode>26549</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>grpProfileId</attribute>
+        <msg>Invalid group profile id passed</msg>
+        <fcode>26550</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>grpProfileName,searchGrpProfileName</attribute>
+        <msg>Invalid group profile name passed</msg>
+        <fcode>26551</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="EMPTY">
+        <attribute>groupNameList</attribute>
+        <msg>Group name not passed in the request</msg>
+        <fcode>26552</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="EMPTY">
+        <attribute>grpProfileId,grpProfileName</attribute>
+        <msg>Profile Id or Profile name required</msg>
+        <fcode>26553</fcode>
+    </sub-errorcode>
+     <sub-errorcode id="INVALID">
+        <attribute>grpServiceType</attribute>
+        <msg>Invalid Group Service Type passed</msg>
+        <fcode>26554</fcode>
+    </sub-errorcode>
+     <sub-errorcode id="INVALID">
+        <attribute>audioCutIn</attribute>
+        <msg>Invalid audioCutIn passed</msg>
+        <fcode>26555</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>mcxGroup</attribute>
+        <msg>Invalid mcxGroup passed</msg>
+        <fcode>26556</fcode>
+    </sub-errorcode>
+	<sub-errorcode id="INVALID">
+        <attribute>osmmsgId</attribute>
+        <msg>Invalid osmmsgId passed</msg>
+        <fcode>26557</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="EMPTY">
+        <attribute>grpProfileTypeName</attribute>
+        <msg>profile Type or Profile name required</msg>
+        <fcode>26558</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>newGrpProfileName</attribute>
+        <msg>Invalid newGrpProfileName passed</msg>
+        <fcode>26559</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>grpShared</attribute>
+        <msg>Invalid grpShared flag passed</msg>
+        <fcode>26560</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="DUPLICATES_TXNID">
+        <attribute>txnIdList</attribute>
+        <msg>Duplicate txnIds are not allowed</msg>
+        <fcode>26561</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="EMPTY">
+        <attribute>tnxIdList</attribute>
+        <msg>txnIdList not passed in the request</msg>
+        <fcode>26562</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID_TXNIDLIMIT">
+        <attribute>txnList</attribute>
+        <msg>txn Id List Limit exceeded</msg>
+        <fcode>26563</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>txnId</attribute>
+        <msg>Invalid txnId passed</msg>
+        <fcode>26564</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>ownerFanIds</attribute>
+        <msg>Invalid ownerFanIds</msg>
+        <fcode>26565</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>recordingStatus</attribute>
+        <msg>Invalid recordingStatus passed</msg>
+        <fcode>26566</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>upmSharingEnabled</attribute>
+        <msg>Invalid value for upmSharingEnabled</msg>
+        <fcode>26567</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>isPreConfigGroup</attribute>
+        <msg>Invalid isPreConfigGroup</msg>
+        <fcode>26568</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="MEMBERS_NOT_ALLOWED">
+        <attribute>addedGroupMembers</attribute>
+        <msg>members not allowed for PreConfigGroup</msg>
+        <fcode>26569</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="MCXGROUP_FEATURE_NOT_ALLOWED">
+        <attribute>mcxGrpInd</attribute>
+        <msg>mcxgroup feature not allowed for PreConfigGroup</msg>
+        <fcode>26570</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="DUPLICATE_CORPIDS">
+        <attribute>corpIds</attribute>
+        <msg>Duplicate corp ids are not allowed.</msg>
+        <fcode>26571</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>listDistribution</attribute>
+        <msg>Invalid listDistribution</msg>
+        <fcode>26572</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="ASSIGN_COMMON_CONTACT_LIST_TO_SUBSCRIBERS_LIMIT_EXCEEDED_PER_REQ">
+        <attribute>addedMdnList</attribute>
+        <msg>Limit exceeded for Assign Common Contact List to Subscribers Per Request</msg>
+        <fcode>26573</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>commmonContact</attribute>
+        <msg>Invalid commmonContact flag passed</msg>
+        <fcode>26574</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>ugwInterop</attribute>
+        <msg>Invalid ugwInterop Value</msg>
+        <fcode>26575</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>sendAccountMail</attribute>
+        <msg>Invalid sendAccountMail Value</msg>
+        <fcode>26576</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>recordingFS</attribute>
+        <msg>Invalid recordingFS Value</msg>
+        <fcode>26577</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>pttRecording</attribute>
+        <msg>Invalid pttRecording Value</msg>
+        <fcode>26578</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>dataRecording</attribute>
+        <msg>Invalid dataRecording Value</msg>
+        <fcode>26579</fcode>
+    </sub-errorcode><sub-errorcode id="INVALID">
+    <attribute>videoRecording</attribute>
+    <msg>Invalid videoRecording Value</msg>
+    <fcode>26580</fcode>
+</sub-errorcode>
+    <sub-errorcode id="INVALID">
+    <attribute>subscriberName</attribute>
+    <msg>Invalid subscriberName Value</msg>
+    <fcode>26581</fcode>
+</sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>selfDnDPrivilege</attribute>
+        <msg>Invalid selfDnDPrivilege Value</msg>
+        <fcode>26582</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>cloningBitset</attribute>
+        <msg>Invalid cloningBitset Value</msg>
+        <fcode>26583</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>catAccessPermSet</attribute>
+        <msg>Invalid catAccessPermSet Value</msg>
+        <fcode>26584</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>largeAgencyDispatch</attribute>
+        <msg>Invalid largeAgencyDispatch Value</msg>
+        <fcode>26585</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>authorizedLargeTG</attribute>
+        <msg>Invalid authorizedLargeTG Value</msg>
+        <fcode>26586</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>emergConfigTimer</attribute>
+        <msg>Invalid emergConfigTimer value</msg>
+        <fcode>26587</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>status</attribute>
+        <msg>Invalid status value</msg>
+        <fcode>26588</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>idKey</attribute>
+        <msg>Invalid idKey value</msg>
+        <fcode>26589</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>extId</attribute>
+        <msg>Invalid extId</msg>
+        <fcode>26590</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>idName</attribute>
+        <msg>IdName length is not valid</msg>
+        <fcode>26591</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>alias</attribute>
+        <msg>Alias length is not valid</msg>
+        <fcode>26592</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>corpId</attribute>
+        <msg>Corporate does not exist</msg>
+        <fcode>24671</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>extId</attribute>
+        <msg>Duplicate extIds send in the request</msg>
+        <fcode>24953</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>extId</attribute>
+        <msg>The provided hierarchy ID does not belong to the corporation.</msg>
+        <fcode>24954</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>extId</attribute>
+        <msg>The hierarchy ID cannot be deleted as it has associated subscribers.</msg>
+        <fcode>24955</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>extId</attribute>
+        <msg>The hierarchy ID cannot be deleted as it has associated groups.</msg>
+        <fcode>24956</fcode>
+    </sub-errorcode>
+    <sub-errorcode id="INVALID">
+        <attribute>hierarchy_id</attribute>
+        <msg>Invalid hierarchy id value</msg>
+        <fcode>26593</fcode>
+    </sub-errorcode>
+</sub-errorcode-config>
